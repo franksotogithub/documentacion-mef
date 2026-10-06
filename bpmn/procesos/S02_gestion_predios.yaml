@@ -1,0 +1,63 @@
+process:
+  id: S02
+  name: "S02 Gestor de Predios"
+  pool: "S02 Gestor de Predios"
+
+lanes:
+  - id: lane_gestor
+    name: "Gestor de Predios"
+  - id: lane_sistema
+    name: "Sistema Catastro Fiscal"
+
+nodes:
+  - id: start
+    type: startEvent
+    name: ""
+    lane: lane_gestor
+  - id: ingresar
+    type: task
+    name: "Ingresar al Sistema"
+    lane: lane_gestor
+  - id: gestor
+    type: task
+    name: "Gestor de Predios"
+    lane: lane_gestor
+  - id: gw
+    type: exclusiveGateway
+    name: ""
+    lane: lane_gestor
+  - id: m21
+    type: task
+    code: "2.1"
+    name: "Predios Registrados"
+    lane: lane_gestor
+  - id: m22
+    type: task
+    code: "2.2"
+    name: "Registro de Predios"
+    lane: lane_gestor
+  - id: m23
+    type: task
+    code: "2.3"
+    name: "Mantenimiento de Predios"
+    lane: lane_gestor
+  - id: sdb
+    type: task
+    name: "Actualizar Base de Datos\ny GIS"
+    lane: lane_sistema
+  - id: end
+    type: endEvent
+    name: ""
+    lane: lane_gestor
+
+flow:
+  - start -> ingresar
+  - ingresar -> gestor
+  - gestor -> gw
+  - gw -> m21
+  - gw -> m22
+  - gw -> m23
+  - m21 -> sdb
+  - m22 -> sdb
+  - m23 -> sdb
+  - sdb -> end

@@ -1,0 +1,63 @@
+process:
+  id: S01
+  name: "S01 Gestión de Usuarios"
+  pool: "S01 Gestión de Usuarios"
+
+lanes:
+  - id: lane_sistema
+    name: "Sistema Catastro Fiscal / Administrador"
+
+nodes:
+  - id: start
+    type: startEvent
+    name: ""
+    lane: lane_sistema
+  - id: ingresar
+    type: task
+    name: "Ingresar al Sistema"
+    lane: lane_sistema
+  - id: gestor
+    type: task
+    name: "Gestor de Usuarios"
+    lane: lane_sistema
+  - id: gw
+    type: exclusiveGateway
+    name: ""
+    lane: lane_sistema
+  - id: m11
+    type: task
+    code: "1.1"
+    name: "Mantenimiento de Usuarios"
+    lane: lane_sistema
+  - id: m12
+    type: task
+    code: "1.2"
+    name: "Roles y Permisos"
+    lane: lane_sistema
+  - id: m13
+    type: task
+    code: "1.3"
+    name: "Monitoreo de Usuarios"
+    lane: lane_sistema
+  - id: m14
+    type: task
+    code: "1.4"
+    name: "Historial de Servicios"
+    lane: lane_sistema
+  - id: end
+    type: endEvent
+    name: ""
+    lane: lane_sistema
+
+flow:
+  - start -> ingresar
+  - ingresar -> gestor
+  - gestor -> gw
+  - gw -> m11
+  - gw -> m12
+  - gw -> m13
+  - gw -> m14
+  - m11 -> end
+  - m12 -> end
+  - m13 -> end
+  - m14 -> end

@@ -1,0 +1,21 @@
+# Dependencias Node (BPMN renderer)
+node_modules/
+
+# Temporales y Office
+~$*
+*.tmp
+_tmp_*
+*.asd
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Sistema
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log

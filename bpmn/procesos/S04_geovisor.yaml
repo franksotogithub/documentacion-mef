@@ -1,0 +1,50 @@
+process:
+  id: S04
+  name: "S04 Geovisor"
+  pool: "S04 Geovisor"
+
+lanes:
+  - id: lane_usuario
+    name: "Usuario / Geovisor"
+
+nodes:
+  - id: start
+    type: startEvent
+    name: ""
+    lane: lane_usuario
+  - id: ingresar
+    type: task
+    name: "Ingresar al Geovisor"
+    lane: lane_usuario
+  - id: m41
+    type: task
+    code: "4.1"
+    name: "Visualización de\ncartografía"
+    lane: lane_usuario
+  - id: m42
+    type: task
+    code: "4.2"
+    name: "Selección de capas"
+    lane: lane_usuario
+  - id: m43
+    type: task
+    code: "4.3"
+    name: "Búsqueda de direcciones\ny predios"
+    lane: lane_usuario
+  - id: m44
+    type: task
+    code: "4.4"
+    name: "Mapa base, leyenda\ne impresión"
+    lane: lane_usuario
+  - id: end
+    type: endEvent
+    name: ""
+    lane: lane_usuario
+
+flow:
+  - start -> ingresar
+  - ingresar -> m41
+  - m41 -> m42
+  - m42 -> m43
+  - m43 -> m44
+  - m44 -> end

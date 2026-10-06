@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="DEF_S01" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="S01" name="S01 Gestión de Usuarios" isExecutable="false">
+    <bpmn:startEvent id="start"/>
+    <bpmn:task id="ingresar" name="Ingresar al Sistema"/>
+    <bpmn:task id="gestor" name="Gestor de Usuarios"/>
+    <bpmn:exclusiveGateway id="gw"/>
+    <bpmn:task id="m11" name="Mantenimiento de Usuarios"/>
+    <bpmn:task id="m12" name="Roles y Permisos"/>
+    <bpmn:task id="m13" name="Monitoreo de Usuarios"/>
+    <bpmn:task id="m14" name="Historial de Servicios"/>
+    <bpmn:endEvent id="end"/>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="start" targetRef="ingresar"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="ingresar" targetRef="gestor"/>
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="gestor" targetRef="gw"/>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="gw" targetRef="m11"/>
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="gw" targetRef="m12"/>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="gw" targetRef="m13"/>
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="gw" targetRef="m14"/>
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="m11" targetRef="end"/>
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="m12" targetRef="end"/>
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="m13" targetRef="end"/>
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="m14" targetRef="end"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_S01">
+    <bpmndi:BPMNPlane id="BPMNPlane_S01" bpmnElement="S01">
+      <bpmndi:BPMNShape id="Shape_start" bpmnElement="start">
+        <dc:Bounds x="94" y="198" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ingresar" bpmnElement="ingresar">
+        <dc:Bounds x="186" y="180" width="160" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gestor" bpmnElement="gestor">
+        <dc:Bounds x="402" y="180" width="160" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw" bpmnElement="gw">
+        <dc:Bounds x="618" y="184" width="64" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_m11" bpmnElement="m11">
+        <dc:Bounds x="738" y="30" width="160" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_m12" bpmnElement="m12">
+        <dc:Bounds x="738" y="130" width="160" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_m13" bpmnElement="m13">
+        <dc:Bounds x="738" y="230" width="160" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_m14" bpmnElement="m14">
+        <dc:Bounds x="738" y="330" width="160" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end" bpmnElement="end">
+        <dc:Bounds x="994" y="198" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1">
+        <di:waypoint x="130" y="216"/>
+        <di:waypoint x="186" y="216"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_2" bpmnElement="Flow_2">
+        <di:waypoint x="346" y="216"/>
+        <di:waypoint x="402" y="216"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_3" bpmnElement="Flow_3">
+        <di:waypoint x="562" y="216"/>
+        <di:waypoint x="618" y="216"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4" bpmnElement="Flow_4">
+        <di:waypoint x="682" y="216"/>
+        <di:waypoint x="710" y="216"/>
+        <di:waypoint x="710" y="66"/>
+        <di:waypoint x="738" y="66"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_5" bpmnElement="Flow_5">
+        <di:waypoint x="682" y="216"/>
+        <di:waypoint x="710" y="216"/>
+        <di:waypoint x="710" y="166"/>
+        <di:waypoint x="738" y="166"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_6" bpmnElement="Flow_6">
+        <di:waypoint x="682" y="216"/>
+        <di:waypoint x="710" y="216"/>
+        <di:waypoint x="710" y="266"/>
+        <di:waypoint x="738" y="266"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_7" bpmnElement="Flow_7">
+        <di:waypoint x="682" y="216"/>
+        <di:waypoint x="710" y="216"/>
+        <di:waypoint x="710" y="366"/>
+        <di:waypoint x="738" y="366"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_8" bpmnElement="Flow_8">
+        <di:waypoint x="898" y="66"/>
+        <di:waypoint x="958" y="66"/>
+        <di:waypoint x="958" y="216"/>
+        <di:waypoint x="994" y="216"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_9" bpmnElement="Flow_9">
+        <di:waypoint x="898" y="166"/>
+        <di:waypoint x="958" y="166"/>
+        <di:waypoint x="958" y="216"/>
+        <di:waypoint x="994" y="216"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_10" bpmnElement="Flow_10">
+        <di:waypoint x="898" y="266"/>
+        <di:waypoint x="958" y="266"/>
+        <di:waypoint x="958" y="216"/>
+        <di:waypoint x="994" y="216"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_11" bpmnElement="Flow_11">
+        <di:waypoint x="898" y="366"/>
+        <di:waypoint x="958" y="366"/>
+        <di:waypoint x="958" y="216"/>
+        <di:waypoint x="994" y="216"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,49 @@
+process:
+  id: S07
+  name: "S07 Gestor de Reportes"
+  pool: "S07 Gestor de Reportes"
+
+lanes:
+  - id: lane_usuario
+    name: "Usuario / Reportes"
+
+nodes:
+  - id: start
+    type: startEvent
+    name: ""
+    lane: lane_usuario
+  - id: ingresar
+    type: task
+    name: "Ingresar al Sistema"
+    lane: lane_usuario
+  - id: gestor
+    type: task
+    name: "Gestor de Reportes"
+    lane: lane_usuario
+  - id: gw
+    type: exclusiveGateway
+    name: ""
+    lane: lane_usuario
+  - id: m71
+    type: task
+    code: "7.1"
+    name: "Tablero de Control\nNacional"
+    lane: lane_usuario
+  - id: m72
+    type: task
+    code: "7.2"
+    name: "Tablero de Control\nCartográfico"
+    lane: lane_usuario
+  - id: end
+    type: endEvent
+    name: ""
+    lane: lane_usuario
+
+flow:
+  - start -> ingresar
+  - ingresar -> gestor
+  - gestor -> gw
+  - gw -> m71
+  - gw -> m72
+  - m71 -> end
+  - m72 -> end

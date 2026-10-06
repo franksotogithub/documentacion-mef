@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="404" viewBox="0 0 1090 404">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <rect x="12" y="12" width="1066" height="380" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <rect x="12" y="12" width="42" height="380" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <text x="33" y="202" transform="rotate(-90 33 202)" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="15" font-weight="700" fill="#000000">S08 Asistencia Técnica</text>
+  <polyline points="130,216 186,216" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="186,216 177,211.95 177,220.05" fill="#000000"/>
+  <polyline points="346,216 402,216" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="402,216 393,211.95 393,220.05" fill="#000000"/>
+  <polyline points="562,216 618,216" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="618,216 609,211.95 609,220.05" fill="#000000"/>
+  <polyline points="682,216 710,216 710,116 738,116" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="738,116 729,111.95 729,120.05" fill="#000000"/>
+  <polyline points="682,216 710,216 710,216 738,216" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="738,216 729,211.95 729,220.05" fill="#000000"/>
+  <polyline points="682,216 710,216 710,316 738,316" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="738,316 729,311.95 729,320.05" fill="#000000"/>
+  <polyline points="898,116 958,116 958,216 994,216" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="994,216 985,211.95 985,220.05" fill="#000000"/>
+  <polyline points="898,216 958,216 958,216 994,216" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="994,216 985,211.95 985,220.05" fill="#000000"/>
+  <polyline points="898,316 958,316 958,216 994,216" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="994,216 985,211.95 985,220.05" fill="#000000"/>
+  <circle cx="112" cy="216" r="17" fill="#c5e1a5" stroke="#558b2f" stroke-width="2.5"/>
+  <rect x="186" y="180" width="160" height="72" rx="12" fill="#e8eaf6" stroke="#3b6fb6" stroke-width="2.2"/>
+  <text x="266" y="220" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1a1a2e">Ingresar al Sistema</text>
+  <rect x="402" y="180" width="160" height="72" rx="12" fill="#e8eaf6" stroke="#3b6fb6" stroke-width="2.2"/>
+  <text x="482" y="220" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1a1a2e">Asistencia Técnica</text>
+  <polygon points="650,184 682,216 650,248 618,216" fill="#fffde7" stroke="#d4b106" stroke-width="2"/>
+  <rect x="738" y="80" width="160" height="72" rx="12" fill="#e8eaf6" stroke="#3b6fb6" stroke-width="2.2"/>
+  <text x="818" y="112.5" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1a1a2e">8.1</text>
+  <text x="818" y="127.5" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1a1a2e">Manuales</text>
+  <rect x="738" y="180" width="160" height="72" rx="12" fill="#e8eaf6" stroke="#3b6fb6" stroke-width="2.2"/>
+  <text x="818" y="212.5" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1a1a2e">8.2</text>
+  <text x="818" y="227.5" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1a1a2e">Tutoriales</text>
+  <rect x="738" y="280" width="160" height="72" rx="12" fill="#e8eaf6" stroke="#3b6fb6" stroke-width="2.2"/>
+  <text x="818" y="312.5" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1a1a2e">8.3</text>
+  <text x="818" y="327.5" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1a1a2e">Marco Normativo</text>
+  <circle cx="1012" cy="216" r="17" fill="#ef9a9a" stroke="#c62828" stroke-width="2.5"/>
+</svg>

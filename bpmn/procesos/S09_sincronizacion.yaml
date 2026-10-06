@@ -1,0 +1,56 @@
+process:
+  id: S09
+  name: "S09 Sincronización"
+  pool: "S09 Sincronización"
+
+lanes:
+  - id: lane_usuario
+    name: "Usuario / Sincronización"
+  - id: lane_sistema
+    name: "SRTM / NSRTM"
+
+nodes:
+  - id: start
+    type: startEvent
+    name: ""
+    lane: lane_usuario
+  - id: ingresar
+    type: task
+    name: "Ingresar al Sistema"
+    lane: lane_usuario
+  - id: gestor
+    type: task
+    name: "Sincronización"
+    lane: lane_usuario
+  - id: gw
+    type: exclusiveGateway
+    name: ""
+    lane: lane_usuario
+  - id: m91
+    type: task
+    code: "9.1"
+    name: "Consulta de DJ"
+    lane: lane_usuario
+  - id: m92
+    type: task
+    code: "9.2"
+    name: "Reproceso de DJ"
+    lane: lane_usuario
+  - id: srtm
+    type: task
+    name: "Actualizar información\nen SRTM / NSRTM"
+    lane: lane_sistema
+  - id: end
+    type: endEvent
+    name: ""
+    lane: lane_usuario
+
+flow:
+  - start -> ingresar
+  - ingresar -> gestor
+  - gestor -> gw
+  - gw -> m91
+  - gw -> m92
+  - m91 -> srtm
+  - m92 -> srtm
+  - srtm -> end

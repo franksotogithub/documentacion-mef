@@ -1,0 +1,61 @@
+process:
+  id: S06
+  name: "S06 Valores Arancelarios"
+  pool: "S06 Valores Arancelarios"
+
+lanes:
+  - id: lane_gestor
+    name: "Gestor de Valores Arancelarios"
+  - id: lane_sistema
+    name: "Sistema Catastro Fiscal"
+
+nodes:
+  - id: start
+    type: startEvent
+    name: ""
+    lane: lane_gestor
+  - id: ingresar
+    type: task
+    name: "Ingresar al Sistema"
+    lane: lane_gestor
+  - id: gestor
+    type: task
+    name: "Valores Arancelarios"
+    lane: lane_gestor
+  - id: gw
+    type: exclusiveGateway
+    name: ""
+    lane: lane_gestor
+  - id: m61
+    type: task
+    code: "6.1"
+    name: "Inspección Ocular\n(campaña arancelaria)"
+    lane: lane_gestor
+  - id: m62
+    type: task
+    code: "6.2"
+    name: "Ofertas Inmobiliarias"
+    lane: lane_gestor
+  - id: calc
+    type: task
+    name: "Cálculo VATU\ny aprobación"
+    lane: lane_sistema
+  - id: planos
+    type: task
+    name: "Generación de\nplanos arancelarios"
+    lane: lane_sistema
+  - id: end
+    type: endEvent
+    name: ""
+    lane: lane_gestor
+
+flow:
+  - start -> ingresar
+  - ingresar -> gestor
+  - gestor -> gw
+  - gw -> m61
+  - gw -> m62
+  - m61 -> calc
+  - calc -> planos
+  - m62 -> end
+  - planos -> end

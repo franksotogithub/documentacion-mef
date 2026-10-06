@@ -1,0 +1,72 @@
+process:
+  id: S05
+  name: "S05 Inspección de Predios"
+  pool: "S05 Inspección de Predios"
+
+lanes:
+  - id: lane_campo
+    name: "Operador de Campo"
+  - id: lane_gestor
+    name: "Gestor de Inspección"
+  - id: lane_sistema
+    name: "Sistema Catastro Fiscal"
+
+nodes:
+  - id: start
+    type: startEvent
+    name: ""
+    lane: lane_gestor
+  - id: ingresar
+    type: task
+    name: "Ingresar al Sistema"
+    lane: lane_gestor
+  - id: gestor
+    type: task
+    name: "Inspección de Predios"
+    lane: lane_gestor
+  - id: gw
+    type: exclusiveGateway
+    name: ""
+    lane: lane_gestor
+  - id: m51
+    type: task
+    code: "5.1"
+    name: "Análisis de brechas"
+    lane: lane_gestor
+  - id: m52
+    type: task
+    code: "5.2"
+    name: "Asignación de carga"
+    lane: lane_gestor
+  - id: m53
+    type: task
+    code: "5.3"
+    name: "Gestión de resultados"
+    lane: lane_gestor
+  - id: m54
+    type: task
+    code: "5.4"
+    name: "Operación de campo"
+    lane: lane_campo
+  - id: sinc
+    type: task
+    name: "Sincronizar datos\ncon el sistema"
+    lane: lane_sistema
+  - id: end
+    type: endEvent
+    name: ""
+    lane: lane_gestor
+
+flow:
+  - start -> ingresar
+  - ingresar -> gestor
+  - gestor -> gw
+  - gw -> m51
+  - gw -> m52
+  - gw -> m53
+  - gw -> m54
+  - m51 -> sinc
+  - m52 -> sinc
+  - m53 -> sinc
+  - m54 -> sinc
+  - sinc -> end

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="DEF_S03" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="S03" name="S03 Gestor Cartográfico" isExecutable="false">
+    <bpmn:startEvent id="start"/>
+    <bpmn:task id="ingresar" name="Ingresar al Sistema"/>
+    <bpmn:task id="gestor" name="Gestor Cartográfico"/>
+    <bpmn:exclusiveGateway id="gw"/>
+    <bpmn:task id="m31" name="Repositorio Cartográfico"/>
+    <bpmn:task id="m32" name="Mantenimiento de Predios
+(cartográfico)"/>
+    <bpmn:endEvent id="end"/>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="start" targetRef="ingresar"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="ingresar" targetRef="gestor"/>
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="gestor" targetRef="gw"/>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="gw" targetRef="m31"/>
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="gw" targetRef="m32"/>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="m31" targetRef="end"/>
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="m32" targetRef="end"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_S03">
+    <bpmndi:BPMNPlane id="BPMNPlane_S03" bpmnElement="S03">
+      <bpmndi:BPMNShape id="Shape_start" bpmnElement="start">
+        <dc:Bounds x="94" y="198" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ingresar" bpmnElement="ingresar">
+        <dc:Bounds x="186" y="180" width="160" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gestor" bpmnElement="gestor">
+        <dc:Bounds x="402" y="180" width="160" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw" bpmnElement="gw">
+        <dc:Bounds x="618" y="184" width="64" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_m31" bpmnElement="m31">
+        <dc:Bounds x="738" y="130" width="160" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_m32" bpmnElement="m32">
+        <dc:Bounds x="738" y="230" width="160" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end" bpmnElement="end">
+        <dc:Bounds x="994" y="198" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1">
+        <di:waypoint x="130" y="216"/>
+        <di:waypoint x="186" y="216"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_2" bpmnElement="Flow_2">
+        <di:waypoint x="346" y="216"/>
+        <di:waypoint x="402" y="216"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_3" bpmnElement="Flow_3">
+        <di:waypoint x="562" y="216"/>
+        <di:waypoint x="618" y="216"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4" bpmnElement="Flow_4">
+        <di:waypoint x="682" y="216"/>
+        <di:waypoint x="710" y="216"/>
+        <di:waypoint x="710" y="166"/>
+        <di:waypoint x="738" y="166"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_5" bpmnElement="Flow_5">
+        <di:waypoint x="682" y="216"/>
+        <di:waypoint x="710" y="216"/>
+        <di:waypoint x="710" y="266"/>
+        <di:waypoint x="738" y="266"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_6" bpmnElement="Flow_6">
+        <di:waypoint x="898" y="166"/>
+        <di:waypoint x="958" y="166"/>
+        <di:waypoint x="958" y="216"/>
+        <di:waypoint x="994" y="216"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_7" bpmnElement="Flow_7">
+        <di:waypoint x="898" y="266"/>
+        <di:waypoint x="958" y="266"/>
+        <di:waypoint x="958" y="216"/>
+        <di:waypoint x="994" y="216"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

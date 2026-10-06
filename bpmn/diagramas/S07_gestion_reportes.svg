@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="354" viewBox="0 0 1090 354">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <rect x="12" y="12" width="1066" height="330" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <rect x="12" y="12" width="42" height="330" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <text x="33" y="177" transform="rotate(-90 33 177)" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="15" font-weight="700" fill="#000000">S07 Gestor de Reportes</text>
+  <polyline points="130,216 186,216" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="186,216 177,211.95 177,220.05" fill="#000000"/>
+  <polyline points="346,216 402,216" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="402,216 393,211.95 393,220.05" fill="#000000"/>
+  <polyline points="562,216 618,216" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="618,216 609,211.95 609,220.05" fill="#000000"/>
+  <polyline points="682,216 710,216 710,166 738,166" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="738,166 729,161.95 729,170.05" fill="#000000"/>
+  <polyline points="682,216 710,216 710,266 738,266" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="738,266 729,261.95 729,270.05" fill="#000000"/>
+  <polyline points="898,166 958,166 958,216 994,216" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="994,216 985,211.95 985,220.05" fill="#000000"/>
+  <polyline points="898,266 958,266 958,216 994,216" fill="none" stroke="#000000" stroke-width="1.6"/>
+  <polygon points="994,216 985,211.95 985,220.05" fill="#000000"/>
+  <circle cx="112" cy="216" r="17" fill="#c5e1a5" stroke="#558b2f" stroke-width="2.5"/>
+  <rect x="186" y="180" width="160" height="72" rx="12" fill="#e8eaf6" stroke="#3b6fb6" stroke-width="2.2"/>
+  <text x="266" y="220" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1a1a2e">Ingresar al Sistema</text>
+  <rect x="402" y="180" width="160" height="72" rx="12" fill="#e8eaf6" stroke="#3b6fb6" stroke-width="2.2"/>
+  <text x="482" y="220" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1a1a2e">Gestor de Reportes</text>
+  <polygon points="650,184 682,216 650,248 618,216" fill="#fffde7" stroke="#d4b106" stroke-width="2"/>
+  <rect x="738" y="130" width="160" height="72" rx="12" fill="#e8eaf6" stroke="#3b6fb6" stroke-width="2.2"/>
+  <text x="818" y="155" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1a1a2e">7.1</text>
+  <text x="818" y="170" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1a1a2e">Tablero de Control</text>
+  <text x="818" y="185" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1a1a2e">Nacional</text>
+  <rect x="738" y="230" width="160" height="72" rx="12" fill="#e8eaf6" stroke="#3b6fb6" stroke-width="2.2"/>
+  <text x="818" y="255" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1a1a2e">7.2</text>
+  <text x="818" y="270" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1a1a2e">Tablero de Control</text>
+  <text x="818" y="285" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1a1a2e">Cartográfico</text>
+  <circle cx="1012" cy="216" r="17" fill="#ef9a9a" stroke="#c62828" stroke-width="2.5"/>
+</svg>

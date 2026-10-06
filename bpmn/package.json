@@ -1,0 +1,14 @@
+{
+  "name": "catastro-bpmn-diagramas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generacion de diagramas BPMN 2.0 estilo Bizagi para el Analisis de Requerimiento Catastro Fiscal",
+  "scripts": {
+    "render:bpmn": "node scripts/render_bpmn.js",
+    "render:all": "node scripts/render_all.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "js-yaml": "^4.1.0"
+  }
+}

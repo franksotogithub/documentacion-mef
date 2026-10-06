@@ -1,0 +1,49 @@
+process:
+  id: S03
+  name: "S03 Gestor Cartográfico"
+  pool: "S03 Gestor Cartográfico"
+
+lanes:
+  - id: lane_gestor
+    name: "Gestor Cartográfico"
+
+nodes:
+  - id: start
+    type: startEvent
+    name: ""
+    lane: lane_gestor
+  - id: ingresar
+    type: task
+    name: "Ingresar al Sistema"
+    lane: lane_gestor
+  - id: gestor
+    type: task
+    name: "Gestor Cartográfico"
+    lane: lane_gestor
+  - id: gw
+    type: exclusiveGateway
+    name: ""
+    lane: lane_gestor
+  - id: m31
+    type: task
+    code: "3.1"
+    name: "Repositorio Cartográfico"
+    lane: lane_gestor
+  - id: m32
+    type: task
+    code: "3.2"
+    name: "Mantenimiento de Predios\n(cartográfico)"
+    lane: lane_gestor
+  - id: end
+    type: endEvent
+    name: ""
+    lane: lane_gestor
+
+flow:
+  - start -> ingresar
+  - ingresar -> gestor
+  - gestor -> gw
+  - gw -> m31
+  - gw -> m32
+  - m31 -> end
+  - m32 -> end
