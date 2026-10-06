@@ -1,0 +1,15 @@
+﻿module_id: 06_inspeccion_predios
+title: InspecciÃ³n de Predios
+route: /land-inspection
+steps:
+  - id: 1
+    description: Ingresar al mÃ³dulo InspecciÃ³n de Predios
+  - id: 2
+    description: Visualizar anÃ¡lisis de brechas
+  - id: 3
+    description: Visualizar asignaciÃ³n de carga
+  - id: 4
+    description: Visualizar gestiÃ³n de resultados
+  - id: 5
+    description: Visualizar operaciÃ³n de campo
+

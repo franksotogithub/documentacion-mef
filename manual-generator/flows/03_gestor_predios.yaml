@@ -1,0 +1,15 @@
+﻿module_id: 03_gestor_predios
+title: Gestor de Predios
+route: /land
+steps:
+  - id: 1
+    description: Ingresar al Gestor de Predios
+  - id: 2
+    description: Abrir Predios Registrados y consultar por contribuyente o predio
+  - id: 3
+    description: Visualizar el detalle de un predio
+  - id: 4
+    description: Abrir Registro de Predios
+  - id: 5
+    description: Abrir Solicitud de Mantenimiento de Predios
+

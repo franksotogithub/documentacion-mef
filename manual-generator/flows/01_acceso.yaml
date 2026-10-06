@@ -1,0 +1,16 @@
+﻿# Flujo 01 â€” Acceso / Login
+module_id: 01_acceso
+title: Acceso a la Plataforma
+base_url_note: "URL local de desarrollo (producciÃ³n: apps9 sign-in)"
+steps:
+  - id: 1
+    description: Abrir la direcciÃ³n de acceso de la plataforma
+  - id: 2
+    description: Ingresar usuario, contraseÃ±a y cÃ³digo captcha
+  - id: 3
+    description: Confirmar el inicio de sesiÃ³n
+  - id: 4
+    description: Visualizar el menÃº principal tras autenticarse
+  - id: 5
+    description: Cerrar sesiÃ³n desde el menÃº lateral
+

@@ -1,0 +1,17 @@
+{
+  "name": "catastro-manual-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generacion del Manual de Usuario (ANEXO 7) con Playwright para Catastro Fiscal",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:login": "playwright test e2e/01_login.spec.ts",
+    "generate:manual": "node scripts/generate-manual.js",
+    "build:docx": "python scripts/build-docx.py",
+    "docs:all": "npm run test:e2e && npm run generate:manual && npm run build:docx"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "js-yaml": "^4.1.0"
+  }
+}

@@ -1,0 +1,16 @@
+﻿module_id: 07_valores_arancelarios
+title: Valores Arancelarios
+route: /tariff-values
+note: Planos arancelarios â€” UI pendiente (sin componente Angular aÃºn)
+steps:
+  - id: 1
+    description: Ingresar al mÃ³dulo Valores Arancelarios
+  - id: 2
+    description: Visualizar listado de inspecciones oculares
+  - id: 3
+    description: Registrar solicitud de inspecciÃ³n (pantalla)
+  - id: 4
+    description: Visualizar trabajo de gabinete / cÃ¡lculo
+  - id: 5
+    description: Ofertas inmobiliarias (si el rol tiene el mÃ³dulo)
+

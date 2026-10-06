@@ -1,0 +1,11 @@
+﻿module_id: 05_geovisor
+title: Geovisor
+route: /geovisor
+steps:
+  - id: 1
+    description: Ingresar al Geovisor
+  - id: 2
+    description: Visualizar capas del Catastro Fiscal
+  - id: 3
+    description: Explorar el mapa y herramientas del visor
+
