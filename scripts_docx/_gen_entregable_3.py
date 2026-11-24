@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
 """Genera el DOCX del Tercer Entregable (actividades e y f de los TDR).
 
-Usa el DOCX del Segundo Entregable como plantilla de estilos (Title, Heading,
-Body Text, List Paragraph, tabla con bordes) y reconstruye el contenido.
+Parte del DOCX del Segundo Entregable: conserva portada, índice (TOC),
+secciones, pie con numeración y estilos; reemplaza el cuerpo del informe.
 """
 import copy
 import os
 
 import docx
-from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from docx.shared import RGBColor, Twips
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLANTILLA = os.path.join(
@@ -22,31 +22,65 @@ SALIDA = os.path.join(
     "INFORME_ENTREGABLE_3_PROPUESTAS_METODOLOGICAS_Y_CASOS_APLICACION_CODIFICACION.docx",
 )
 
+ANCHO_TABLA = 8280
+
 doc = docx.Document(PLANTILLA)
 
-# --- plantillas de estilo tomadas de la plantilla -------------------------
-p_ejemplo_lista = next(
-    p._p for p in doc.paragraphs
-    if p.style.name == "List Paragraph"
-    and p._p.find(qn("w:pPr")) is not None
-    and p._p.find(qn("w:pPr")).find(qn("w:numPr")) is not None
-)
-TPL_NUMPR = copy.deepcopy(p_ejemplo_lista.find(qn("w:pPr")).find(qn("w:numPr")))
+# --- numPr de lista tomado de la plantilla --------------------------------
+TPL_NUMPR = None
+for _p in doc.paragraphs:
+    _pPr = _p._p.find(qn("w:pPr"))
+    if (_p.style.name == "List Paragraph" and _pPr is not None
+            and _pPr.find(qn("w:numPr")) is None):
+        continue
+    if _p.style.name == "List Paragraph" and _pPr is not None:
+        _n = _pPr.find(qn("w:numPr"))
+        if _n is not None:
+            TPL_NUMPR = copy.deepcopy(_n)
+            break
+assert TPL_NUMPR is not None, "no se encontró numPr en la plantilla"
 
-# --- limpiar el cuerpo de la plantilla (conserva estilos y sectPr) --------
-cuerpo = doc.element.body
-for hijo in list(cuerpo):
-    if hijo.tag != qn("w:sectPr"):
-        cuerpo.remove(hijo)
+
+def _set_text(p, texto):
+    runs = p.runs
+    if runs:
+        runs[0].text = texto
+        for r in runs[1:]:
+            r._r.getparent().remove(r._r)
+    else:
+        p.add_run(texto)
 
 
-def para(texto, estilo="Body Text", negrita=False, centrado=False):
+for _p in doc.paragraphs:
+    if _p.style.name == "Title":
+        _set_text(_p, "INFORME DEL TERCER ENTREGABLE")
+    elif _p.style.name == "Heading 4" and _p.text.strip().startswith("Lima,"):
+        _set_text(_p, "Lima, 23 de noviembre del 2026")
+
+# --- eliminar el cuerpo del informe 2 (desde "Introducción" hasta sectPr) --
+_cuerpo = doc.element.body
+_kids = list(_cuerpo)
+_start = None
+for i, _ch in enumerate(_kids):
+    if _ch.tag == qn("w:p"):
+        _pPr = _ch.find(qn("w:pPr"))
+        if _pPr is not None:
+            _ps = _pPr.find(qn("w:pStyle"))
+            if _ps is not None and _ps.get(qn("w:val")) == "Ttulo1":
+                _start = i
+                break
+assert _start is not None, "no se encontró el Heading 1 de Introducción"
+assert _kids[-1].tag == qn("w:sectPr"), "el último hijo debe ser sectPr"
+for _ch in _kids[_start:-1]:
+    _cuerpo.remove(_ch)
+
+
+# =========================================================================
+def para(texto, estilo="Body Text", negrita=False):
     p = doc.add_paragraph(style=estilo)
     if texto:
         r = p.add_run(texto)
         r.bold = negrita
-    if centrado:
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     return p
 
 
@@ -62,46 +96,95 @@ def lista(textos):
         p.add_run(t)
 
 
-def _bordes_tabla(tbl):
-    tblPr = tbl._tbl.find(qn("w:tblPr"))
+def _el(tag, **attrs):
+    e = OxmlElement(tag)
+    for k, v in attrs.items():
+        e.set(qn("w:" + k), v)
+    return e
+
+
+def _ancho_columnas(n, weights):
+    if weights is None:
+        weights = [1] * n
+    s = sum(weights)
+    w = [int(ANCHO_TABLA * x / s) for x in weights]
+    w[-1] += ANCHO_TABLA - sum(w)
+    return w
+
+
+def tabla(caption, headers, rows, weights=None):
+    p = doc.add_paragraph(style="Body Text")
+    pf = p.paragraph_format
+    pf.keep_with_next = True
+    pf.space_before = Twips(200)
+    pf.space_after = Twips(80)
+    r = p.add_run(caption)
+    r.bold = True
+
+    n = len(headers)
+    widths = _ancho_columnas(n, weights)
+    t = doc.add_table(rows=1 + len(rows), cols=n)
+    tbl = t._tbl
+
+    tblPr = tbl.find(qn("w:tblPr"))
     if tblPr is None:
         tblPr = OxmlElement("w:tblPr")
-        tbl._tbl.insert(0, tblPr)
+        tbl.insert(0, tblPr)
+    for child in list(tblPr):
+        tblPr.remove(child)
+    tblPr.append(_el("w:tblStyle", val="TableNormal"))
+    tblPr.append(_el("w:tblW", w=str(ANCHO_TABLA), type="dxa"))
+    tblPr.append(_el("w:tblInd", w="720", type="dxa"))
     borders = OxmlElement("w:tblBorders")
     for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
-        el = OxmlElement("w:%s" % edge)
-        el.set(qn("w:val"), "single")
-        el.set(qn("w:sz"), "4")
-        el.set(qn("w:space"), "0")
-        el.set(qn("w:color"), "000000")
-        borders.append(el)
+        borders.append(_el("w:" + edge, val="single", sz="4", space="0",
+                           color="000000"))
     tblPr.append(borders)
+    tblPr.append(_el("w:tblLayout", type="fixed"))
+    tblPr.append(_el("w:tblLook", val="01E0", firstRow="1", lastRow="1",
+                     firstColumn="1", lastColumn="1", noHBand="0",
+                     noVBand="0"))
 
+    grid = tbl.find(qn("w:tblGrid"))
+    for gc, wd in zip(grid.findall(qn("w:gridCol")), widths):
+        gc.set(qn("w:w"), str(wd))
 
-def tabla(caption, headers, rows):
-    if caption:
-        para(caption)
-    t = doc.add_table(rows=1, cols=len(headers))
-    _bordes_tabla(t)
-    hdr = t.rows[0].cells
-    for i, h in enumerate(headers):
-        hdr[i].text = ""
-        p = hdr[i].paragraphs[0]
-        r = p.add_run(h)
-        r.bold = True
-        # sombreado de encabezado
-        shd = OxmlElement("w:shd")
-        shd.set(qn("w:val"), "clear")
-        shd.set(qn("w:fill"), "D9E2F3")
-        tcPr = hdr[i]._tc.find(qn("w:tcPr"))
-        if tcPr is None:
-            tcPr = OxmlElement("w:tcPr")
-            hdr[i]._tc.insert(0, tcPr)
-        tcPr.append(shd)
-    for row in rows:
-        cells = t.add_row().cells
-        for i, v in enumerate(row):
-            cells[i].text = str(v)
+    for ri, rowdata in enumerate([headers] + rows):
+        tr = t.rows[ri]._tr
+        trPr = OxmlElement("w:trPr")
+        trPr.append(OxmlElement("w:cantSplit"))
+        if ri == 0:
+            trPr.append(OxmlElement("w:tblHeader"))
+        tr.insert(0, trPr)
+        for ci, val in enumerate(rowdata):
+            cell = t.rows[ri].cells[ci]
+            tc = cell._tc
+            tcPr = tc.find(qn("w:tcPr"))
+            if tcPr is None:
+                tcPr = OxmlElement("w:tcPr")
+                tc.insert(0, tcPr)
+            tcPr.insert(0, _el("w:tcW", w=str(widths[ci]), type="dxa"))
+            if ri == 0:
+                tcPr.append(_el("w:shd", val="clear", color="auto",
+                                fill="1F3863"))
+            cp = cell.paragraphs[0]
+            cp.style = "Table Paragraph"
+            if ri > 0:
+                cp.paragraph_format.space_before = Twips(3)
+            pPr = cp._p.get_or_add_pPr()
+            rPr = pPr.find(qn("w:rPr"))
+            if rPr is None:
+                rPr = OxmlElement("w:rPr")
+                pPr.append(rPr)
+            if ri == 0:
+                rPr.append(OxmlElement("w:b"))
+            sz = OxmlElement("w:sz")
+            sz.set(qn("w:val"), "20" if ri == 0 else "18")
+            rPr.append(sz)
+            run = cp.add_run(str(val))
+            if ri == 0:
+                run.bold = True
+                run.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
     para("")
     return t
 
@@ -109,17 +192,6 @@ def tabla(caption, headers, rows):
 # =========================================================================
 # CONTENIDO
 # =========================================================================
-para("“SERVICIO DE ELABORACIÓN DE PROPUESTA METODOLÓGICA Y ESTANDARIZACIÓN DE CODIFICACIÓN DE PREDIOS”")
-para("Ministerio de Economía y Finanzas (MEF)")
-para("Consultor: Frank Soto Peña")
-para("OS0003929-2026")
-t = doc.add_paragraph(style="Title")
-t.add_run("INFORME DEL TERCER ENTREGABLE")
-h = doc.add_paragraph(style="Heading 4")
-h.add_run("Lima, 23 de noviembre del 2026")
-para("Índice")
-
-# ---------------------------------------------------------------------
 titulo("Introducción", 1)
 para(
     "El presente informe técnico corresponde al Tercer Entregable del servicio de consultoría "
@@ -168,7 +240,6 @@ para(
     "corresponderá al Cuarto Entregable."
 )
 
-# ---------------------------------------------------------------------
 titulo("Objetivos", 1)
 titulo("Generales", 2)
 para(
@@ -197,7 +268,6 @@ lista([
     "para la validación con la DPDFFS.",
 ])
 
-# ---------------------------------------------------------------------
 titulo("Alcance y limitaciones", 1)
 titulo("Alcance", 2)
 para(
@@ -239,7 +309,6 @@ lista([
     "la actividad g) de los TDR.",
 ])
 
-# ---------------------------------------------------------------------
 titulo("Principales Productos", 1)
 para(
     "De acuerdo con el cronograma establecido para la ejecución del servicio, el presente entregable "
@@ -257,9 +326,9 @@ tabla(
         "04/12/2026",
         "03/01/2027",
     ]],
+    weights=[613, 5366, 1150, 1151],
 )
 
-# ---------------------------------------------------------------------
 titulo("Desarrollo de actividades", 1)
 para(
     "Las actividades e) y f) de los TDR se desarrollaron de manera integrada: primero se formularon "
@@ -297,6 +366,7 @@ tabla(
         ["R-3", "Regla de selección documentada del criterio de orden",
          "Base de la Propuesta B (método LINEAL_BANDES) y registro de método en ambas propuestas."],
     ],
+    weights=[1000, 2500, 4780],
 )
 
 titulo("Propuesta metodológica A: codificación perimetral secuencial con renumeración controlada", 3)
@@ -339,6 +409,7 @@ tabla(
          "Publicar la capa y propagar COD_LOTE a CF_LOTES_PUN y CF_PREDIO; cuando más de un predio se asocie a un mismo lote, asignar el segmento SUB_LOTE (C-3).",
          "Capas asociadas actualizadas"],
     ],
+    weights=[1500, 4900, 1880],
 )
 para("Ventajas de la Propuesta A:")
 lista([
@@ -361,7 +432,7 @@ lista([
 ])
 para(
     "Ámbito de aplicación recomendado: manzanas regulares o compactas, con tejido consolidado y con "
-    "información de frentes disponible; ámbitos con historial de numeración tradicional."
+    "información de frentes disponibles; ámbitos con historial de numeración tradicional."
 )
 
 titulo("Propuesta metodológica B: codificación lineal por bandas con selección documentada de método", 3)
@@ -403,6 +474,7 @@ tabla(
          "Igual que la Propuesta A: publicar y propagar COD_LOTE a CF_LOTES_PUN y CF_PREDIO, con SUB_LOTE cuando corresponda (C-3).",
          "Capas asociadas actualizadas"],
     ],
+    weights=[1500, 4900, 1880],
 )
 para("Ventajas de la Propuesta B:")
 lista([
@@ -461,6 +533,7 @@ tabla(
         ["Registro de método (R-3)", "PERIMETRAL_N.", "LINEAL_BANDES_<orientación>."],
         ["Validación previa a publicación", "R-2 en ambos casos.", "R-2 en ambos casos."],
     ],
+    weights=[1700, 3290, 3290],
 )
 para(
     "A la luz de la matriz, el criterio de selección preliminar —formulado conforme a la regla R-3 y "
@@ -473,7 +546,6 @@ para(
     "a la validación con la DPDFFS y al ajuste previsto en el Cuarto Entregable."
 )
 
-# ---------------------------------------------------------------------
 titulo("ACTIVIDAD F): EJEMPLOS Y CASOS DE APLICACIÓN EN CUATRO MUNICIPALIDADES", 2)
 para(
     "La actividad consistió en elaborar ejemplos y casos de aplicación de la propuesta metodológica, "
@@ -506,6 +578,7 @@ tabla(
          "registra el cambio en R-3. Si la modificación incorpora un predio adicional a un lote "
          "existente, se asigna el segmento SUB_LOTE (C-3)."],
     ],
+    weights=[1100, 2300, 2200, 2680],
 )
 para(
     "Para cada municipalidad se documentaron cuatro casos: la regularización de partida del grupo "
@@ -543,6 +616,7 @@ tabla(
          "Los códigos 019 y 020 se conservan; se actualiza la geometría y se revalida la secuencia 001…025.",
          "Sin renumeración; cambio registrado en R-3 (código anterior = código propuesto)."],
     ],
+    weights=[450, 1150, 2450, 2450, 1780],
 )
 
 titulo("Casos de aplicación en Lima (150101)", 3)
@@ -574,6 +648,7 @@ tabla(
          "El COD_LOTE 003 se conserva; los predios se identifican con SUB_LOTE 1 y SUB_LOTE 2 (C-3, estructura E-2).",
          "Sin renumeración de lotes; la modificación es a nivel de predio."],
     ],
+    weights=[450, 1150, 2450, 2450, 1780],
 )
 
 titulo("Casos de aplicación en Purús (250401)", 3)
@@ -604,6 +679,7 @@ tabla(
          "Los códigos 001 y 002 se conservan; se actualiza la geometría y se revalida R-2.",
          "Sin renumeración; cambio registrado en R-3."],
     ],
+    weights=[450, 1150, 2450, 2450, 1780],
 )
 
 titulo("Casos de aplicación en Lámud (010501)", 3)
@@ -634,6 +710,7 @@ tabla(
          "El código 001 se conserva; se actualiza la geometría y se revalida la unicidad de la clave compuesta.",
          "Sin renumeración; cambio registrado en R-3."],
     ],
+    weights=[450, 1150, 2450, 2450, 1780],
 )
 
 titulo("Ejemplo detallado de la Propuesta A: renumeración de Santiago de Surco, sector 14, manzana 006", 3)
@@ -676,6 +753,7 @@ tabla(
     "Tabla 11. Ejemplo detallado Propuesta A — códigos antes y después, UBIGEO 150140, sector 14, manzana 006 (N = 25).",
     ["N.°", "COD_LOTE antes", "COD_LOTE después", "Observación"],
     [list(f) for f in filas_a],
+    weights=[500, 1300, 1300, 5180],
 )
 para(
     "Validación R-2 del resultado: 25 lotes, secuencia continua 001…025, sin vacíos, sin "
@@ -714,6 +792,7 @@ tabla(
     "Tabla 12. Ejemplo detallado Propuesta B — códigos antes y después, UBIGEO 150101, sector 01, manzana 087 (N = 16).",
     ["N.°", "COD_LOTE antes", "Banda", "COD_LOTE después", "Observación"],
     [list(f) for f in filas_b],
+    weights=[500, 1150, 800, 1150, 4680],
 )
 para(
     "Validación R-2 del resultado: 16 lotes, secuencia continua 001…016 sin vacíos, duplicados ni "
@@ -738,6 +817,7 @@ tabla(
         ["Modificación", "Sí (tabla 7)", "Sí (tabla 8)", "Sí (tabla 9)", "Sí (tabla 10)", "4 de 4"],
         ["Propuesta metodológica aplicada", "A (PERIMETRAL_N)", "B (LINEAL_BANDES_N)", "A (PERIMETRAL_N)", "A + TRIVIAL", "Ambas propuestas ejercitadas"],
     ],
+    weights=[1680, 1320, 1320, 1320, 1320, 1320],
 )
 para(
     "Los casos permiten verificar tres comportamientos comunes a ambas propuestas. Primero, la "
@@ -766,9 +846,9 @@ tabla(
          "Desarrollo de actividades, actividad f) — Santiago de Surco (150140), Lima (150101), "
          "Purús (250401) y Lámud (010501); tablas 6 a 13.", "Cumplida"],
     ],
+    weights=[800, 3700, 2880, 900],
 )
 
-# ---------------------------------------------------------------------
 titulo("Conclusiones", 1)
 para(
     "Del desarrollo de las actividades e) y f) durante el Tercer Entregable se desprenden las "
@@ -815,7 +895,6 @@ para(
     "propuesta metodológica ajustada corresponderá al Cuarto Entregable."
 )
 
-# ---------------------------------------------------------------------
 titulo("Recomendaciones", 1)
 para("Con base en lo anterior, se recomienda a la DPDFFS:")
 lista([
@@ -836,7 +915,6 @@ lista([
     "observaciones y recomendaciones formuladas durante la validación con la DPDFFS.",
 ])
 
-# ---------------------------------------------------------------------
 titulo("Anexos", 1)
 para(
     "Se adjuntan como evidencia complementaria de las actividades e) y f) las siguientes piezas, "
@@ -871,5 +949,6 @@ para(
     "controles y ámbitos de aplicación de la Propuesta A y de la Propuesta B."
 )
 
+assert list(doc.element.body)[-1].tag == qn("w:sectPr"), "sectPr debe ser el último hijo"
 doc.save(SALIDA)
 print("Generado:", SALIDA)
