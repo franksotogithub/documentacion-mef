@@ -8,7 +8,8 @@
     "test:login": "playwright test e2e/01_login.spec.ts",
     "generate:manual": "node scripts/generate-manual.js",
     "build:docx": "python scripts/build-docx.py",
-    "docs:all": "npm run test:e2e && npm run generate:manual && npm run build:docx"
+    "docs:all": "npm run test:e2e && npm run generate:manual && npm run build:docx",
+    "docs:appstest": "npm run docs:all"
   },
   "devDependencies": {
     "@playwright/test": "^1.48.0",

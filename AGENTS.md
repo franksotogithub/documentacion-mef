@@ -24,19 +24,20 @@ Repositorio **solo de documentación** (informes, BPMN, manual de usuario, scrip
 | Archivo | Rol |
 |---------|-----|
 | `informes/ANEXO N° 7 MANUAL DE USUARIO_VF2026v2.docx` | **Referencia** (no se pisa) |
-| `informes/ANEXO N° 7 MANUAL DE USUARIO_VF2026v3.docx` | Salida actual (v2 + módulos Playwright) |
+| `informes/ANEXO N° 7 MANUAL DE USUARIO_VF2026v3.docx` | Salida anterior (v2 + módulos Playwright local) |
+| `informes/ANEXO N° 7 MANUAL DE USUARIO_VF2026v4.docx` | Salida actual (v2 + evidencias Playwright sobre **appstest**) |
 | `manual-generator/` | Playwright + flows + scripts |
 
-### Flujo del manual
+### Flujo del manual (appstest)
 
 ```
-catastro_front (dist o ng serve) + catastro_back :8000
+https://appstest.mineco.gob.pe/plataformaCF/catastrofront/
         ↓
 Playwright (manual-generator) → screenshots + steps.json
         ↓
 generate-manual.js → output/manual.md
         ↓
-build-docx.py → VF2026v3.docx (copia v2 + capítulos de módulos)
+build-docx.py → VF2026v4.docx (copia v2 + capítulos de módulos)
 ```
 
 ### Comandos
@@ -44,21 +45,25 @@ build-docx.py → VF2026v3.docx (copia v2 + capítulos de módulos)
 ```bash
 cd manual-generator
 npm install
-# Completar PASS en .env.local (usuario 45257501)
-npm run test:e2e          # requiere front :4200 y PASS
+# .env.local: BASE_URL=appstest + TOKEN JWT (o PASS si se resuelve captcha)
+npm run test:e2e          # capturas contra appstest
 npm run generate:manual
-npm run build:docx        # usa Python con python-docx
+npm run build:docx        # genera VF2026v4 (usa python-docx)
+# o en uno solo:
+npm run docs:all
 ```
 
-### Front local para capturas
+### Entorno de captura
 
-- Opción liviana: `npx serve -s "D:\proyectos\catastro_front\dist\plataformaCF\catastrofront" -l 4200`
-- Opción dev: `npm start` en `catastro_front` (requiere `NODE_OPTIONS=--max_old_space_size=8192`)
-- El front necesita `environment.tariffPreviewWebMapId` en `src/environments/*`
+- **Front:** `https://appstest.mineco.gob.pe/plataformaCF/catastrofront/`
+- **API:** `https://appstest.mineco.gob.pe/plataformaCF/catastroback/api/v1`
+- Login UI usa **captcha de imagen** → automatizar con `TOKEN` en `.env.local` (inyecta `localStorage.accessToken`).
+- El token JWT en `.env.local` vence (exp ~2026-10-09); renovar antes de cada corrida larga.
+- Las rutas de los flows YAML están alineadas con `catastro_front/src/app/app.routing.ts`.
 
 ### Planos arancelarios
 
-El ANEXO 7 v3 incluye nota **“UI pendiente”**: no hay pantalla Angular de planos; el backend ya tiene `POST /api/v1/planos/jobs/exportar/` y descarga PDF/ZIP.
+El ANEXO 7 incluye nota **“UI pendiente”**: no hay pantalla Angular de planos; el backend ya tiene `POST /api/v1/planos/jobs/exportar/` y descarga PDF/ZIP.
 
 ## Commits
 

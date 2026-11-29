@@ -1,0 +1,370 @@
+[
+  {
+    "moduleId": "01_acceso",
+    "title": "Acceso a la Plataforma",
+    "steps": [
+      {
+        "n": 1,
+        "description": "Abrir la dirección de acceso de la plataforma",
+        "screenshot": "01_acceso/01-url-signin.png",
+        "note": "/sign-in",
+        "at": "2026-10-07T00:37:19.753Z"
+      },
+      {
+        "n": 2,
+        "description": "Ingresar usuario, contraseña y código captcha",
+        "screenshot": "01_acceso/02-credenciales.png",
+        "note": "PASS vacío — capturar UI del formulario",
+        "at": "2026-10-07T00:37:19.833Z"
+      },
+      {
+        "n": 3,
+        "description": "Presionar el botón Iniciar sesión",
+        "screenshot": "01_acceso/03-boton-iniciar.png",
+        "note": "Con captcha visible el login UI no se completa en automático",
+        "at": "2026-10-07T00:37:19.866Z"
+      },
+      {
+        "n": 4,
+        "description": "Visualizar el menú principal tras autenticarse",
+        "screenshot": "01_acceso/04-menu-principal.png",
+        "note": "Token inyectado",
+        "at": "2026-10-07T00:37:24.149Z"
+      }
+    ]
+  },
+  {
+    "moduleId": "00_home",
+    "title": "Menú principal",
+    "steps": [
+      {
+        "n": 1,
+        "description": "Visualizar el menú principal de la plataforma",
+        "screenshot": "00_home/01-menu.png",
+        "note": null,
+        "at": "2026-10-07T00:37:38.216Z"
+      }
+    ]
+  },
+  {
+    "moduleId": "02_gestion_usuarios",
+    "title": "Gestión de Usuarios",
+    "steps": [
+      {
+        "n": 1,
+        "description": "Ingresar al módulo Gestión de Usuarios",
+        "screenshot": "02_gestion_usuarios/01-ingreso.png",
+        "note": null,
+        "at": "2026-10-07T00:37:40.387Z"
+      },
+      {
+        "n": 2,
+        "description": "Visualizar el listado de usuarios",
+        "screenshot": "02_gestion_usuarios/02-users.png",
+        "note": null,
+        "at": "2026-10-07T00:37:42.533Z"
+      },
+      {
+        "n": 3,
+        "description": "Abrir Roles y Permisos",
+        "screenshot": "02_gestion_usuarios/03-roles.png",
+        "note": null,
+        "at": "2026-10-07T00:37:44.705Z"
+      },
+      {
+        "n": 4,
+        "description": "Abrir Monitoreo de usuarios",
+        "screenshot": "02_gestion_usuarios/04-monitoring.png",
+        "note": null,
+        "at": "2026-10-07T00:37:46.867Z"
+      },
+      {
+        "n": 5,
+        "description": "Abrir Historial de Servicios",
+        "screenshot": "02_gestion_usuarios/05-api-monitoring.png",
+        "note": null,
+        "at": "2026-10-07T00:37:49.013Z"
+      }
+    ]
+  },
+  {
+    "moduleId": "03_gestor_predios",
+    "title": "Gestor de Predios",
+    "steps": [
+      {
+        "n": 1,
+        "description": "Ingresar al módulo Gestor de Predios",
+        "screenshot": "03_gestor_predios/01-ingreso.png",
+        "note": null,
+        "at": "2026-10-07T00:37:51.662Z"
+      },
+      {
+        "n": 2,
+        "description": "Abrir consulta de predios por propietario",
+        "screenshot": "03_gestor_predios/02-search-owner.png",
+        "note": null,
+        "at": "2026-10-07T00:37:53.799Z"
+      },
+      {
+        "n": 3,
+        "description": "Abrir consulta de predios por identificación",
+        "screenshot": "03_gestor_predios/03-search-land.png",
+        "note": null,
+        "at": "2026-10-07T00:37:55.933Z"
+      },
+      {
+        "n": 4,
+        "description": "Abrir registro de nuevos predios/propietarios",
+        "screenshot": "03_gestor_predios/04-new-owner.png",
+        "note": null,
+        "at": "2026-10-07T00:37:58.082Z"
+      },
+      {
+        "n": 5,
+        "description": "Abrir Solicitudes de Mantenimiento",
+        "screenshot": "03_gestor_predios/05-maintenance.png",
+        "note": null,
+        "at": "2026-10-07T00:38:00.230Z"
+      },
+      {
+        "n": 6,
+        "description": "Abrir listado de mantenimientos de predios",
+        "screenshot": "03_gestor_predios/06-list.png",
+        "note": null,
+        "at": "2026-10-07T00:38:02.380Z"
+      }
+    ]
+  },
+  {
+    "moduleId": "04_gestor_cartografico",
+    "title": "Gestor Cartográfico",
+    "steps": [
+      {
+        "n": 1,
+        "description": "Ingresar al módulo Gestor Cartográfico",
+        "screenshot": "04_gestor_cartografico/01-ingreso.png",
+        "note": null,
+        "at": "2026-10-07T00:38:05.064Z"
+      },
+      {
+        "n": 2,
+        "description": "Abrir mapeo básico cartográfico",
+        "screenshot": "04_gestor_cartografico/02-basic.png",
+        "note": null,
+        "at": "2026-10-07T00:38:07.214Z"
+      },
+      {
+        "n": 3,
+        "description": "Abrir Repositorio Cartográfico",
+        "screenshot": "04_gestor_cartografico/03-repository.png",
+        "note": null,
+        "at": "2026-10-07T00:38:09.363Z"
+      },
+      {
+        "n": 4,
+        "description": "Abrir Atención de mantenimiento cartográfico",
+        "screenshot": "04_gestor_cartografico/04-land-maintenance.png",
+        "note": null,
+        "at": "2026-10-07T00:38:11.515Z"
+      },
+      {
+        "n": 5,
+        "description": "Consultar Metadatos",
+        "screenshot": "04_gestor_cartografico/05-metadata.png",
+        "note": null,
+        "at": "2026-10-07T00:38:13.664Z"
+      }
+    ]
+  },
+  {
+    "moduleId": "05_geovisor",
+    "title": "Geovisor",
+    "steps": [
+      {
+        "n": 1,
+        "description": "Ingresar al módulo Geovisor",
+        "screenshot": "05_geovisor/01-ingreso.png",
+        "note": null,
+        "at": "2026-10-07T00:38:16.312Z"
+      },
+      {
+        "n": 2,
+        "description": "Explorar el mapa y herramientas del visor",
+        "screenshot": "05_geovisor/02-geovisor.png",
+        "note": null,
+        "at": "2026-10-07T00:38:18.463Z"
+      },
+      {
+        "n": 3,
+        "description": "Abrir Geovisor desde módulo Cartográfico",
+        "screenshot": "05_geovisor/03-geovisor.png",
+        "note": null,
+        "at": "2026-10-07T00:38:20.612Z"
+      }
+    ]
+  },
+  {
+    "moduleId": "06_inspeccion_predios",
+    "title": "Inspección de Predios",
+    "steps": [
+      {
+        "n": 1,
+        "description": "Ingresar al módulo Inspección de Predios",
+        "screenshot": "06_inspeccion_predios/01-ingreso.png",
+        "note": null,
+        "at": "2026-10-07T00:38:23.280Z"
+      },
+      {
+        "n": 2,
+        "description": "Abrir Análisis de brechas",
+        "screenshot": "06_inspeccion_predios/02-gap-analysis.png",
+        "note": null,
+        "at": "2026-10-07T00:38:25.430Z"
+      },
+      {
+        "n": 3,
+        "description": "Abrir Asignación de carga",
+        "screenshot": "06_inspeccion_predios/03-assignment-of-load.png",
+        "note": null,
+        "at": "2026-10-07T00:38:27.579Z"
+      },
+      {
+        "n": 4,
+        "description": "Abrir Gestión de resultados",
+        "screenshot": "06_inspeccion_predios/04-results-management.png",
+        "note": null,
+        "at": "2026-10-07T00:38:29.730Z"
+      },
+      {
+        "n": 5,
+        "description": "Abrir Operación de campo",
+        "screenshot": "06_inspeccion_predios/05-dashboard.png",
+        "note": null,
+        "at": "2026-10-07T00:38:31.880Z"
+      }
+    ]
+  },
+  {
+    "moduleId": "07_valores_arancelarios",
+    "title": "Valores Arancelarios",
+    "steps": [
+      {
+        "n": 1,
+        "description": "Ingresar al módulo Valores Arancelarios",
+        "screenshot": "07_valores_arancelarios/01-ingreso.png",
+        "note": null,
+        "at": "2026-10-07T00:38:34.547Z"
+      },
+      {
+        "n": 2,
+        "description": "Abrir listado de inspección ocular",
+        "screenshot": "07_valores_arancelarios/02-ocular-inspection.png",
+        "note": null,
+        "at": "2026-10-07T00:38:36.712Z"
+      },
+      {
+        "n": 3,
+        "description": "Abrir registro de solicitud",
+        "screenshot": "07_valores_arancelarios/03-register.png",
+        "note": null,
+        "at": "2026-10-07T00:38:38.848Z"
+      },
+      {
+        "n": 4,
+        "description": "Abrir Ofertas Inmobiliarias",
+        "screenshot": "07_valores_arancelarios/04-property-offers.png",
+        "note": null,
+        "at": "2026-10-07T00:38:40.980Z"
+      },
+      {
+        "n": 5,
+        "description": "Abrir Configuración del módulo",
+        "screenshot": "07_valores_arancelarios/05-settings.png",
+        "note": null,
+        "at": "2026-10-07T00:38:43.130Z"
+      }
+    ],
+    "note": "Planos arancelarios: UI pendiente (no existe componente Angular; documentar cuando se implemente la descarga PDF/ZIP)."
+  },
+  {
+    "moduleId": "08_reportes",
+    "title": "Gestor de Reportes",
+    "steps": [
+      {
+        "n": 1,
+        "description": "Ingresar al módulo Gestor de Reportes",
+        "screenshot": "08_reportes/01-ingreso.png",
+        "note": null,
+        "at": "2026-10-07T00:38:45.782Z"
+      },
+      {
+        "n": 2,
+        "description": "Abrir Tablero de Control Nacional",
+        "screenshot": "08_reportes/02-control-national.png",
+        "note": null,
+        "at": "2026-10-07T00:38:47.929Z"
+      },
+      {
+        "n": 3,
+        "description": "Abrir Tablero de Control Cartográfico",
+        "screenshot": "08_reportes/03-cartographic.png",
+        "note": null,
+        "at": "2026-10-07T00:38:50.078Z"
+      },
+      {
+        "n": 4,
+        "description": "Abrir Reporte Situacional",
+        "screenshot": "08_reportes/04-situational.png",
+        "note": null,
+        "at": "2026-10-07T00:38:52.232Z"
+      },
+      {
+        "n": 5,
+        "description": "Abrir Indicadores Municipales",
+        "screenshot": "08_reportes/05-municipal-indicators.png",
+        "note": null,
+        "at": "2026-10-07T00:38:54.397Z"
+      }
+    ]
+  },
+  {
+    "moduleId": "09_sincronizacion",
+    "title": "Sincronización",
+    "steps": [
+      {
+        "n": 1,
+        "description": "Ingresar al módulo Sincronización",
+        "screenshot": "09_sincronizacion/01-ingreso.png",
+        "note": null,
+        "at": "2026-10-07T00:38:57.063Z"
+      }
+    ]
+  },
+  {
+    "moduleId": "10_asistencia",
+    "title": "Asistencia Técnica",
+    "steps": [
+      {
+        "n": 1,
+        "description": "Ingresar al módulo Asistencia Técnica",
+        "screenshot": "10_asistencia/01-ingreso.png",
+        "note": null,
+        "at": "2026-10-07T00:38:59.730Z"
+      },
+      {
+        "n": 2,
+        "description": "Consultar manuales técnicos",
+        "screenshot": "10_asistencia/02-manuals.png",
+        "note": null,
+        "at": "2026-10-07T00:39:01.879Z"
+      },
+      {
+        "n": 3,
+        "description": "Consultar preguntas frecuentes",
+        "screenshot": "10_asistencia/03-faq.png",
+        "note": null,
+        "at": "2026-10-07T00:39:04.030Z"
+      }
+    ]
+  }
+]

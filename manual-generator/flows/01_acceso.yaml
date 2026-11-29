@@ -1,16 +1,17 @@
-﻿# Flujo 01 â€” Acceso / Login
+﻿# Flujo 01 — Acceso / Login
 module_id: 01_acceso
 title: Acceso a la Plataforma
-base_url_note: "URL local de desarrollo (producciÃ³n: apps9 sign-in)"
+base_url: https://appstest.mineco.gob.pe/plataformaCF/catastrofront/
+route: /sign-in
+note: "Despliegue de desarrollo (appstest). En producción la URL es apps9."
 steps:
   - id: 1
-    description: Abrir la direcciÃ³n de acceso de la plataforma
+    description: Abrir la dirección de acceso de la plataforma
   - id: 2
-    description: Ingresar usuario, contraseÃ±a y cÃ³digo captcha
+    description: Ingresar usuario y contraseña en el formulario de inicio de sesión
   - id: 3
-    description: Confirmar el inicio de sesiÃ³n
+    description: Completar el código captcha (imagen) y presionar Iniciar sesión
   - id: 4
-    description: Visualizar el menÃº principal tras autenticarse
+    description: Visualizar el menú principal tras autenticarse
   - id: 5
-    description: Cerrar sesiÃ³n desde el menÃº lateral
-
+    description: Cerrar sesión desde el menú de usuario

@@ -1,6 +1,7 @@
 /**
- * helpers/manual.ts — utilidades para documentar pasos con Playwright.
+ * helpers/manual.js — utilidades para documentar pasos con Playwright.
  * Cada paso escribe entrada en output/steps.json y guarda screenshot.
+ * Compatible con despliegue bajo base path (/plataformaCF/catastrofront/).
  */
 const fs = require('fs');
 const path = require('path');
@@ -27,6 +28,21 @@ function loadEnvLocal() {
     if (process.env[k] === undefined || process.env[k] === '') process.env[k] = env[k];
   });
   return env;
+}
+
+/**
+ * Construye URL absoluta de una ruta relativa al front.
+ * BASE_URL puede incluir base path (IIS): .../plataformaCF/catastrofront/
+ */
+function appUrl(route = '') {
+  const base = (process.env.BASE_URL || 'http://127.0.0.1:4200/').replace(/\/?$/, '/');
+  const r = String(route || '').replace(/^\/+/, '');
+  return base + r;
+}
+
+/** Ruta Angular sin base path (para anotar en el manual). */
+function appRoute(route = '') {
+  return '/' + String(route || '').replace(/^\/+/, '');
 }
 
 function readSteps() {
@@ -86,7 +102,11 @@ async function step(page, moduleId, description, screenshotName, note) {
 async function loginViaApi() {
   const user = process.env.USER || '45257501';
   const pass = process.env.PASS || '';
-  const api = (process.env.API_URL || 'http://127.0.0.1:8000/api/v1').replace(/\/$/, '');
+  const tokenEnv = process.env.TOKEN || '';
+  if (tokenEnv) {
+    return { token: tokenEnv, user };
+  }
+  const api = (process.env.API_URL || 'https://appstest.mineco.gob.pe/plataformaCF/catastroback/api/v1').replace(/\/$/, '');
   if (!pass) {
     throw new Error('PASS vacío en .env.local — completar para login automático');
   }
@@ -106,16 +126,21 @@ async function loginViaApi() {
 }
 
 async function applyToken(page, token) {
-  await page.goto('/home', { waitUntil: 'domcontentloaded' });
+  // Visitar el front (origin correcto con base path) y guardar JWT
+  await page.goto(appUrl('sign-in'), { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(1500);
   await page.evaluate((t) => {
+    localStorage.removeItem('accessToken');
     localStorage.setItem('accessToken', t);
   }, token);
-  await page.goto('/home', { waitUntil: 'domcontentloaded' });
-  await page.waitForTimeout(1500);
+  await page.goto(appUrl('home'), { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(2500);
+  const check = await page.evaluate(() => localStorage.getItem('accessToken'));
+  return check;
 }
 
-async function gotoModule(page, path) {
-  await page.goto(path, { waitUntil: 'domcontentloaded' });
+async function gotoModule(page, route) {
+  await page.goto(appUrl(route), { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(2000);
 }
 
@@ -127,6 +152,8 @@ module.exports = {
   loginViaApi,
   applyToken,
   gotoModule,
+  appUrl,
+  appRoute,
   STEPS_FILE,
   SCREEN_DIR,
   OUTPUT_DIR,

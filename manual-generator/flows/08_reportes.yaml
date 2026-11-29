@@ -5,7 +5,10 @@ steps:
   - id: 1
     description: Ingresar al Gestor de Reportes
   - id: 2
-    description: Abrir Tablero de Control Nacional
+    description: Abrir el Tablero de Control Nacional
   - id: 3
-    description: Abrir Tablero de Control CartogrÃ¡fico
-
+    description: Abrir el Tablero de Control Cartográfico
+  - id: 4
+    description: Abrir el Reporte Situacional
+  - id: 5
+    description: Abrir los Indicadores Municipales

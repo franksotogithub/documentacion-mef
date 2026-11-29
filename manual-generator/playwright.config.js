@@ -12,11 +12,12 @@ if (fs.existsSync(envLocal)) {
   });
 }
 
-const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4200';
+// Despliegue de desarrollo (appstest) con base path IIS
+const baseURL = process.env.BASE_URL || 'https://appstest.mineco.gob.pe/plataformaCF/catastrofront/';
 
 module.exports = defineConfig({
   testDir: './e2e',
-  timeout: 90_000,
+  timeout: 120_000,
   expect: { timeout: 15_000 },
   fullyParallel: false,
   workers: 1,
@@ -35,7 +36,7 @@ module.exports = defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'], channel: undefined },
+      use: { ...devices['Desktop Chrome'] },
     },
   ],
 });

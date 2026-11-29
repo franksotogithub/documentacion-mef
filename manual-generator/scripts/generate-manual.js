@@ -16,7 +16,10 @@ const SCREEN = path.join(ROOT, "screenshots");
 const STEPS = path.join(OUTPUT, "steps.json");
 
 function loadFlows() {
-  const files = fs.readdirSync(FLOWS).filter((f) => f.endsWith(".yaml") || f.endsWith(".yml")).sort();
+  const files = fs
+    .readdirSync(FLOWS)
+    .filter((f) => f.endsWith(".yaml") || f.endsWith(".yml"))
+    .sort();
   return files.map((f) => {
     const doc = yaml.load(fs.readFileSync(path.join(FLOWS, f), "utf8"));
     return { file: f, ...doc };
@@ -28,10 +31,6 @@ function loadSteps() {
   return JSON.parse(fs.readFileSync(STEPS, "utf8"));
 }
 
-function mdEscape(s) {
-  return String(s || "").replace(/\|/g, "\\|");
-}
-
 function main() {
   const flows = loadFlows();
   const stepsDb = loadSteps();
@@ -40,11 +39,19 @@ function main() {
     byId[m.moduleId] = m;
   });
 
+  const envLocal = path.join(ROOT, ".env.local");
+  let baseUrl = "https://appstest.mineco.gob.pe/plataformaCF/catastrofront/";
+  if (fs.existsSync(envLocal)) {
+    const m = fs.readFileSync(envLocal, "utf8").match(/^BASE_URL=(.+)$/m);
+    if (m) baseUrl = m[1].trim();
+  }
+
   const lines = [];
   lines.push("# Manual de Usuario — Plataforma Digital para la Gestión del Catastro Fiscal");
   lines.push("");
   lines.push("> Generado automáticamente desde flujos Playwright + evidencias.");
   lines.push("> Fuente de referencia del texto institucional: ANEXO N° 7 VF2026v2.");
+  lines.push("> Entorno de captura: " + baseUrl);
   lines.push("> Fecha de generación: " + new Date().toISOString().slice(0, 10));
   lines.push("");
   lines.push("## Contenido");
@@ -56,7 +63,6 @@ function main() {
   lines.push("---");
   lines.push("");
 
-  // Capítulos por orden de flow
   let cap = 0;
   flows.forEach((fl) => {
     cap += 1;
@@ -66,8 +72,9 @@ function main() {
       lines.push(`> ${fl.note}`);
       lines.push("");
     }
-    if (fl.route) {
-      lines.push(`**Ruta de la aplicación:** \`${fl.route}\``);
+    const route = fl.route || fl.base_url_note;
+    if (route) {
+      lines.push(`**Ruta de la aplicación:** \`${route}\``);
       lines.push("");
     }
 
@@ -108,16 +115,25 @@ function main() {
 
   lines.push("## Notas");
   lines.push("");
-  lines.push("- **Planos arancelarios:** UI pendiente en el frontend; el backend expone `POST /api/v1/planos/jobs/exportar/` y descarga PDF/ZIP. Documentar el módulo cuando exista la pantalla.");
+  lines.push(
+    "- **Planos arancelarios:** UI pendiente en el frontend; el backend expone `POST /api/v1/planos/jobs/exportar/` y descarga PDF/ZIP. Documentar el módulo cuando exista la pantalla."
+  );
   lines.push("- Las capturas se regeneran con `npm run test:e2e` en `manual-generator`.");
-  lines.push("- El texto institucional (introducción, objetivos, requisitos) se toma del ANEXO 7 VF2026v2 y no se automatiza en este script.");
+  lines.push(
+    "- El texto institucional (introducción, objetivos, requisitos) se toma del ANEXO 7 VF2026v2 y no se automatiza en este script."
+  );
   lines.push("");
 
   fs.mkdirSync(OUTPUT, { recursive: true });
   const out = path.join(OUTPUT, "manual.md");
   fs.writeFileSync(out, lines.join("\n"), "utf8");
   console.log("OK", out);
-  console.log("Módulos:", flows.length, "| pasos live:", stepsDb.reduce((a, m) => a + (m.steps || []).length, 0));
+  console.log(
+    "Módulos:",
+    flows.length,
+    "| pasos live:",
+    stepsDb.reduce((a, m) => a + (m.steps || []).length, 0)
+  );
 }
 
 if (require.main === module) main();

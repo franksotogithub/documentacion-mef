@@ -1,15 +1,14 @@
 ﻿module_id: 02_gestion_usuarios
-title: GestiÃ³n de Usuarios
+title: Gestión de Usuarios
 route: /security
 steps:
   - id: 1
-    description: Ingresar al mÃ³dulo GestiÃ³n de Usuarios desde el menÃº principal
+    description: Ingresar al módulo Gestión de Usuarios desde el menú principal
   - id: 2
-    description: Visualizar los submÃ³dulos disponibles (Usuarios, Roles y Permisos, Monitoreo, Historial de Servicios)
+    description: Visualizar el listado de usuarios registrados
   - id: 3
-    description: Abrir el mÃ³dulo de Usuarios y listar usuarios
+    description: Abrir Roles y Permisos para consultar perfiles de acceso
   - id: 4
-    description: Consultar monitoreo de usuarios
+    description: Consultar el monitoreo de usuarios
   - id: 5
-    description: Consultar historial de servicios
-
+    description: Consultar el historial de servicios (API monitoring)

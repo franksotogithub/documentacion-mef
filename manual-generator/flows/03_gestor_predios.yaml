@@ -5,11 +5,12 @@ steps:
   - id: 1
     description: Ingresar al Gestor de Predios
   - id: 2
-    description: Abrir Predios Registrados y consultar por contribuyente o predio
+    description: Abrir Predios Registrados y consultar por propietario
   - id: 3
-    description: Visualizar el detalle de un predio
+    description: Consultar predios por identificación del predio (catastro)
   - id: 4
-    description: Abrir Registro de Predios
+    description: Abrir el registro de nuevos predios / propietarios
   - id: 5
-    description: Abrir Solicitud de Mantenimiento de Predios
-
+    description: Abrir Solicitudes de Mantenimiento de Predios
+  - id: 6
+    description: Abrir el listado de mantenimientos de predios

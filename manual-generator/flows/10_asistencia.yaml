@@ -1,11 +1,10 @@
 ﻿module_id: 10_asistencia
-title: Asistencia TÃ©cnica
+title: Asistencia Técnica
 route: /technical-assistance
 steps:
   - id: 1
-    description: Ingresar al mÃ³dulo Asistencia TÃ©cnica
+    description: Ingresar al módulo Asistencia Técnica
   - id: 2
-    description: Consultar manuales
+    description: Consultar los manuales técnicos disponibles
   - id: 3
-    description: Consultar tutoriales y marco normativo
-
+    description: Consultar preguntas frecuentes (FAQ)

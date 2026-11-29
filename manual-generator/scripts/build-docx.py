@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 build-docx.py
-Genera ANEXO N° 7 MANUAL DE USUARIO_VF2026v3.docx:
-1) Copia el VF2026v2 completo (texto + 249 imágenes) como base
-2) Añade al final el bloque de módulos regenerados con Playwright
+Genera ANEXO N° 7 MANUAL DE USUARIO_VF2026v4.docx:
+1) Copia el VF2026v2 completo (texto + imágenes) como base institucional
+2) Añade al final el bloque de módulos regenerados con Playwright (appstest)
 3) Nota de UI pendiente para planos arancelarios
 
 NO sobrescribe el VF2026v2.
@@ -20,7 +20,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 BASE = r"D:\proyectos\documentacion"
 SRC_V2 = os.path.join(BASE, "informes", "ANEXO N° 7 MANUAL DE USUARIO_VF2026v2.docx")
-OUT = os.path.join(BASE, "informes", "ANEXO N° 7 MANUAL DE USUARIO_VF2026v3.docx")
+OUT = os.path.join(BASE, "informes", "ANEXO N° 7 MANUAL DE USUARIO_VF2026v4.docx")
 MANUAL_MD = os.path.join(BASE, "manual-generator", "output", "manual.md")
 SCREEN = os.path.join(BASE, "manual-generator", "screenshots")
 
@@ -46,12 +46,13 @@ def insert_manual_modules(doc):
     lines = md.splitlines()
 
     doc.add_page_break()
-    doc.add_heading("ACTUALIZACIÓN 2026 — MÓDULOS (EVIDENCIAS PLAYWRIGHT)", level=1)
+    doc.add_heading("ACTUALIZACIÓN 2026 — MÓDULOS (EVIDENCIAS PLAYWRIGHT — appstest)", level=1)
     add_para(
         doc,
         "Los capítulos siguientes se generaron a partir de flujos Playwright sobre el "
-        "frontend local. El cuerpo 1–5 y el detalle histórico del manual se conservan "
-        "en las secciones anteriores de este documento (VF2026v2).",
+        "despliegue de desarrollo https://appstest.mineco.gob.pe/plataformaCF/catastrofront/. "
+        "El cuerpo 1–5 y el detalle histórico del manual se conservan en las secciones "
+        "anteriores de este documento (VF2026v2).",
         size=10,
     )
     add_para(
@@ -62,16 +63,13 @@ def insert_manual_modules(doc):
     )
     add_para(doc, "")
 
-    # Recorrer manual.md a partir de capítulos de módulos
     in_modules = False
     for ln in lines:
         if ln.startswith("## ") and not ln.startswith("## Contenido"):
-            # skip intro del md
             if "Manual de Usuario" in ln:
                 continue
             in_modules = True
             title = ln[3:].strip()
-            # no renumerar si ya trae número
             doc.add_heading(title, level=2)
         elif not in_modules:
             continue
@@ -109,7 +107,7 @@ def main():
     if not os.path.exists(SRC_V2):
         raise SystemExit(f"No existe el base: {SRC_V2}")
 
-    print("Copiando VF2026v2 -> VF2026v3 ...")
+    print("Copiando VF2026v2 -> VF2026v4 ...")
     shutil.copy2(SRC_V2, OUT)
 
     doc = Document(OUT)
