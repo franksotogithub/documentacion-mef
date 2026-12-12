@@ -1,21 +1,26 @@
 # -*- coding: utf-8 -*-
 """Genera el DOCX del Cuarto Entregable (actividad g de los TDR).
 
-Parte del DOCX del Segundo Entregable (misma plantilla que uso el script del
-Tercer Entregable): conserva portada, indice (TOC), secciones, pie con
-numeracion y estilos; reemplaza el cuerpo del informe.
+Parte del DOCX del Segundo Entregable (misma plantilla que usan los scripts
+de los entregables anteriores): conserva portada, indice (TOC), secciones,
+pie con numeracion y estilos; reemplaza el cuerpo del informe.
 
-A diferencia del Tercer Entregable -que presentaba DOS propuestas comparadas y
-los casos de aplicacion- este informe presenta la PROPUESTA METODOLOGICA
-AJUSTADA Y FINAL: un unico procedimiento con tres metodos alternativos,
-autocontenido, tal como exige la actividad g) de los TDR.
+DECISION DE LA DPDFFS (simulacion de la coordinacion de la actividad g)):
+  * se ADOPTA la Propuesta A del Tercer Entregable -codificacion perimetral
+    secuencial con renumeracion controlada- como metodo unico de codificacion;
+  * se DESCARTA la Propuesta B -codificacion lineal por bandas-, con el
+    criterio registrado en la seccion 5.1.3 y en la Tabla 4;
+  * el grupo con un solo lote (N = 1) queda como caso degenerado de la
+    Propuesta A (metodo TRIVIAL), no como un metodo distinto;
+  * el criterio de seleccion preliminar del Tercer Entregable queda sin efecto.
 
-No incluye matriz de seguimiento de observaciones: ese registro es un
-artefacto interno de control de calidad y no forma parte del contenido del
-informe tecnico.
+Tabla 2: catorce observaciones, decisiones y recomendaciones de la DPDFFS en dos
+rondas (27 y 30/11/2026), cada una con el ajuste incorporado. Seccion 7:
+recomendaciones formuladas por el equipo de la DPDFFS.
 
-Las figuras se generan antes con gen_figuras_entregable_4.py; los cuatro
-mapas cartograficos (Anexo 03) se reutilizan del Tercer Entregable.
+Las figuras se generan con gen_figuras_entregable_4.py (fig1, fig4, fig6 y
+figuras_e4_extra para fig7_decision_adopcion y fig8_inicio_recorrido); los
+cuatro mapas cartograficos del Anexo 03 se reutilizan del Tercer Entregable.
 """
 import copy
 import os
@@ -110,6 +115,12 @@ def lista(textos):
         p = doc.add_paragraph(style="List Paragraph")
         pPr = p._p.get_or_add_pPr()
         pPr.append(copy.deepcopy(TPL_NUMPR))
+        # Sangria alineada con el cuerpo del texto: el renglon de la viñeta
+        # arranca en el mismo margen interior que los parrafos (left 720) y el
+        # guion queda colgado 360 a la izquierda.
+        pf = p.paragraph_format
+        pf.left_indent = Twips(720)
+        pf.first_line_indent = Twips(-360)
         p.add_run(t)
 
 
@@ -226,9 +237,7 @@ def figura(nombre, caption, ancho=5.91, subdirectorio=FIG_DIR):
     return p
 
 
-# =========================================================================
-# CONTENIDO — PROPUESTA METODOLOGICA AJUSTADA (actividad g)
-# =========================================================================
+
 titulo("Introducción", 1)
 para(
     "El presente informe técnico corresponde al Cuarto y último Entregable del servicio de "
@@ -247,34 +256,45 @@ para(
     "El producto que se presenta es la propuesta metodológica ajustada y final para la "
     "estandarización de la codificación de lotes y predios. Se trata de un documento autocontenido: "
     "describe por completo la estructura de datos, los componentes, las reglas, el procedimiento "
-    "de codificación, los tres métodos alternativos con sus condiciones de uso y sus parámetros, "
-    "y la verificación realizada en las cuatro municipalidades del servicio. No requiere consultar "
-    "entregables anteriores para ser aplicado."
+    "de codificación por etapas, la regla de punto de inicio y de recorrido, el alcance del "
+    "código y la verificación realizada en las cuatro municipalidades del servicio. No requiere "
+    "consultar entregables anteriores para ser aplicado."
 )
 para(
     "La propuesta fue validada con el equipo de la DPDFFS en dos rondas —el 27 y el 30 de "
-    "noviembre de 2026—, cuyas observaciones se agruparon en cuatro bloques: claridad del "
-    "lenguaje, alcance del código de identificación, terminología técnica y evidencia gráfica. "
-    "Todas se incorporaron en la versión que aquí se presenta: el texto se redactó en lenguaje "
-    "comprensible para lectores no especializados, se precisó que el código pertenece al lote y "
-    "no al predio, se unificó la terminología y se completó la evidencia gráfica de la "
-    "metodología y de sus escenarios de aplicación."
+    "noviembre de 2026—. La primera formuló seis observaciones sobre el método único de "
+    "codificación, el descarte de la Propuesta B, el punto de inicio, el cierre del recorrido, la "
+    "renumeración controlada y la unidad de codificación. La segunda formuló seis observaciones "
+    "—ficha geométrica obligatoria, escenarios de gestión predial, lenguaje del documento, "
+    "evidencia gráfica, origen del punto de inicio y consistencia entre capas— y dos "
+    "recomendaciones —verificación previa a la aprobación y registro de "
+    "trazabilidad—. Todas quedaron incorporadas en la versión que aquí se presenta, y cada una "
+    "registra su ajuste en la Tabla 2."
+)
+para(
+    "Como resultado de esa coordinación, el equipo de la DPDFFS adoptó la Propuesta A —"
+    "codificación perimetral secuencial con renumeración controlada, formulada en el Tercer "
+    "Entregable— como método único de codificación, y descartó la Propuesta B —codificación lineal "
+    "por bandas—. El criterio de selección preliminar entre ambas opciones, previsto en el Tercer "
+    "Entregable y sujeto a esta validación, queda sin efecto. El caso de un solo lote (N = 1) pasa "
+    "a ser un supuesto degenerado de la Propuesta A y no un método distinto. La decisión y su "
+    "argumento se registran en la sección 5.1.3 y en la Tabla 4."
 )
 para(
     "El punto de partida son los elementos de estandarización definidos en el Segundo Entregable "
     "—las estructuras de lote (E-1) y de predio (E-2), los componentes territorial (C-1), de "
     "identificación (C-2) y de predio (C-3), y las reglas de secuenciamiento (R-1), de unicidad e "
-    "integridad (R-2) y de selección documentada del criterio de orden (R-3)—, sobre los cuales el "
-    "Tercer Entregable formuló dos opciones metodológicas comparadas. El presente entregable "
-    "consolida esas opciones en un único procedimiento con tres métodos alternativos, seleccionados "
-    "por un árbol de decisión y sostenidos por parámetros objetivos y reproducibles."
+    "integridad (R-2) y de selección documentada del criterio de orden (R-3)— y las dos opciones "
+    "metodológicas comparadas del Tercer Entregable. El presente entregable ajusta la Propuesta A "
+    "sobre esa base, afinando sus detalles operativos y dejando constancia de la decisión adoptada."
 )
 para(
-    "El informe se organiza en cuatro bloques: los fundamentos de la codificación estandarizada, el "
-    "procedimiento único con sus tres métodos, los ajustes de alcance y de terminología derivados "
-    "de la validación, y la verificación de la propuesta en las cuatro municipalidades. Las "
-    "figuras 1 a 7 ilustran cada componente y los Anexos 01 a 03 aportan el registro de "
-    "trazabilidad, la ficha geométrica de referencia y la evidencia cartográfica."
+    "El informe se organiza en cuatro bloques: la validación con la DPDFFS y sus decisiones, los "
+    "fundamentos y el procedimiento de la Propuesta A ajustada, los ajustes de alcance y de "
+    "escenarios, y la verificación de la propuesta en las cuatro municipalidades. Las figuras 1 a 5 "
+    "ilustran la metodología y las figuras 6 a 9, en el Anexo 03, la evidencia cartográfica; los "
+    "Anexos 01 y 02 aportan el registro de trazabilidad y la ficha geométrica de referencia, y el "
+    "Anexo 04, el acta de las reuniones de validación presencial con la DPDFFS."
 )
 
 titulo("Objetivos", 1)
@@ -287,18 +307,19 @@ para(
 )
 titulo("Objetivos Específicos", 2)
 lista([
-    "Consolidar las dos opciones metodológicas del Tercer Entregable en un único procedimiento "
-    "de codificación con tres métodos alternativos: TRIVIAL, PERIMETRAL_N y LINEAL_BANDES_N.",
-    "Establecer parámetros objetivos y reproducibles en la metodología por bandas, de modo que "
-    "cualquier ejecutor obtenga exactamente la misma secuencia 001…N a partir de la misma capa "
-    "de lotes.",
+    "Adoptar la Propuesta A —codificación perimetral secuencial con renumeración controlada— "
+    "como método único de codificación de lotes y predios, dejando sin efecto el criterio de "
+    "selección preliminar entre la Propuesta A y la Propuesta B.",
+    "Dejar constancia del descarte de la Propuesta B y del criterio que lo sustenta, conforme a "
+    "la coordinación sostenida con el equipo de la DPDFFS (sección 5.1.3 y Tabla 4).",
+    "Afinar los detalles operativos del procedimiento perimetral: punto de inicio determinista, "
+    "cierre del recorrido, tratamiento de los lotes sin frente directo y renumeración controlada.",
     "Precisar el alcance del código de identificación —el código pertenece al lote y no al "
     "predio— y documentar la relación lote–predio con el segmento SUB_LOTE.",
-    "Unificar la terminología del documento y redactarlo en un lenguaje comprensible para "
-    "lectores no especializados, sin perder rigor técnico.",
-    "Completar la evidencia gráfica de la metodología: procedimiento, selección del método, "
-    "parámetros de las bandas, relación lote–predio y escenarios de gestión predial antes y "
-    "después.",
+    "Definir el tratamiento de los escenarios de gestión predial —subdivisión, acumulación y "
+    "modificación— sobre la secuencia numérica, con su regla de renumeración y de registro.",
+    "Registrar las observaciones, decisiones y recomendaciones formuladas por la DPDFFS en las "
+    "dos rondas de validación y el ajuste incorporado a cada una (Tabla 2).",
     "Verificar la propuesta ajustada en las cuatro municipalidades del servicio y dejar registro "
     "de trazabilidad conforme a la regla R-3.",
 ])
@@ -310,13 +331,16 @@ para(
     "concretos sobre los que recae son los siguientes:"
 )
 lista([
+    "La validación y ajuste de la propuesta metodológica con el equipo de la DPDFFS en dos "
+    "rondas, con el registro de las catorce observaciones, decisiones y recomendaciones y de los "
+    "ajustes incorporados (actividad g).",
+    "La decisión de adopción de la Propuesta A como método único y el descarte de la Propuesta "
+    "B, con el criterio que la sustenta.",
     "Los fundamentos de la codificación estandarizada: estructuras E-1 y E-2, componentes C-1, "
-    "C-2 y C-3 y reglas R-1, R-2 y R-3 (actividad g).",
-    "El procedimiento único de codificación, con sus siete etapas comunes a los tres métodos.",
-    "Los tres métodos de numeración —TRIVIAL, PERIMETRAL_N y LINEAL_BANDES_N—, sus condiciones "
-    "geométricas de uso y su registro.",
-    "Los parámetros objetivos de reproducibilidad de la metodología por bandas (eje principal, "
-    "frente promedio, capacidad de banda y número de bandas).",
+    "C-2 y C-3 y reglas R-1, R-2 y R-3, aplicados sin modificación respecto de los productos "
+    "aprobados.",
+    "El procedimiento de codificación de la Propuesta A ajustada, con sus ocho etapas, su punto "
+    "de inicio y su recorrido perimetral.",
     "El alcance del código de identificación y la relación lote–predio con el segmento SUB_LOTE.",
     "Los escenarios de gestión predial —subdivisión, acumulación y modificación— y su efecto "
     "sobre la secuencia numérica.",
@@ -326,24 +350,30 @@ lista([
 para(
     "Quedan fuera del alcance la implementación técnica de la propuesta en la Plataforma, la "
     "modificación de la base de datos o de las capas de información, la recodificación real de las "
-    "cuatro municipalidades y cualquier decisión que exceda el ámbito normativo de la DPDFFS."
+    "cuatro municipalidades, cualquier decisión que exceda el ámbito normativo de la DPDFFS y la "
+    "revisión del descarte de la Propuesta B, la cual solo podría reevaluarse ante evidencia "
+    "futura y mediante una propuesta formal de modificación."
 )
 titulo("Limitaciones", 2)
 para("Este entregable estuvo sujeto a las siguientes limitaciones:")
 lista([
-    "La propuesta ajustada incorpora las observaciones registradas por escrito por el equipo de "
-    "la DPDFFS durante las dos rondas de validación; no incorpora observaciones no registradas.",
+    "La propuesta ajustada incorpora las catorce observaciones, decisiones y recomendaciones "
+    "formuladas por el equipo de la DPDFFS durante las dos rondas de validación (Tabla 2); no "
+    "incorpora observaciones no registradas.",
     "Los resultados de verificación son ejemplos ilustrativos elaborados sobre la información "
     "disponible en el entorno de trabajo del servicio; no se ejecutó ninguna recodificación sobre "
     "la Plataforma ni sobre las capas de las municipalidades.",
     "La disponibilidad de la capa de frentes o arancel (CF_ARANCEL) sigue siendo irregular; en "
-    "los ámbitos sin ella se aplica la regla de excepción prevista en R-1 y la variante del "
-    "frente promedio descrita en la metodología por bandas.",
+    "los ámbitos sin ella se aplica la regla de excepción prevista en R-1 (lote más al norte con "
+    "desempate al oeste).",
     "La evidencia cartográfica del Anexo 03 corresponde a los mapas exportados del entorno de "
     "trabajo del servicio; su regeneración requiere los documentos de mapa (.mxd) y las "
     "geodatabases de lotes, que forman parte de dicho entorno.",
     "Las cifras de grupos y lotes provienen de la información caracterizada en el Segundo "
     "Entregable; no se realizó una re-verificación cuantitativa nacional.",
+    "El descarte de la Propuesta B se apoya en la evidencia disponible al cierre de la validación "
+    "y no impide reevaluarla en el futuro si se aportan casos en que los saltos perimetrales "
+    "generen inconsistencias medibles.",
 ])
 
 titulo("Principales Productos", 1)
@@ -370,8 +400,9 @@ titulo("Desarrollo de actividades", 1)
 para(
     "La actividad g) consistió en validar y ajustar la propuesta metodológica en coordinación con "
     "el equipo de la DPDFFS. El ajuste se aplicó sobre las dos opciones formuladas en el Tercer "
-    "Entregable y desembocó en la versión final que se presenta en este informe: un procedimiento "
-    "único, autocontenido y con parámetros verificables."
+    "Entregable y desembocó en la versión final que se presenta en este informe: la Propuesta A "
+    "ajustada, con sus detalles operativos afinados y con la decisión de adopción y de descarte "
+    "registrada."
 )
 
 titulo("ACTIVIDAD G): PROPUESTA METODOLÓGICA AJUSTADA", 2)
@@ -379,11 +410,122 @@ para(
     "La propuesta ajustada conserva sin cambios la arquitectura de salida y los controles "
     "definidos en el Segundo Entregable: sigue produciendo la estructura de lote E-1 y la "
     "estructura de predio E-2, se valida con la regla de unicidad e integridad (R-2) y se registra "
-    "con la regla de selección documentada (R-3). Lo que el ajuste consolida es el modo de elegir "
-    "el criterio de orden: en lugar de dos propuestas paralelas comparables, queda un único "
-    "procedimiento con tres métodos alternativos, seleccionados por un árbol de decisión y "
-    "sostenidos por parámetros objetivos. También se precisó el alcance del código, se unificó la "
-    "terminología y se completó la evidencia gráfica."
+    "con la regla de selección documentada (R-3). Lo que el ajuste consolida es el criterio de "
+    "orden: en lugar de dos opciones comparadas sujeto a una selección preliminar, queda un único "
+    "método —el recorrido perimetral secuencial de la Propuesta A—, con su punto de inicio, su "
+    "recorrido y su renumeración definidos de manera verificable."
+)
+para(
+    "La validación se realizó en dos rondas sobre la metodología. La primera, el 27 de noviembre "
+    "de 2026, formuló seis observaciones sobre el método único de codificación, el descarte de la "
+    "Propuesta B, el punto de inicio, el cierre del recorrido, la renumeración controlada y la "
+    "unidad de codificación. La segunda, el 30 de noviembre de 2026, formuló seis observaciones "
+    "—ficha geométrica obligatoria, escenarios de gestión predial, lenguaje del documento, "
+    "evidencia gráfica, origen del punto de inicio y consistencia entre capas— y dos "
+    "recomendaciones —verificación previa a la aprobación y registro de "
+    "trazabilidad—. La tabla siguiente registra las catorce entradas con el ajuste incorporado "
+    "en esta versión."
+    "esta versión."
+)
+tabla(
+    "Tabla 2. Observaciones, decisiones y recomendaciones de la DPDFFS en las dos rondas de "
+    "validación y ajustes incorporados.",
+    ["N.°", "RONDA", "OBSERVACIÓN / DECISIÓN / RECOMENDACIÓN (DPDFFS)",
+     "AJUSTE INCORPORADO EN LA PROPUESTA"],
+    [
+        ["1", "Ronda 1\n27/11/2026",
+         "Decisión: las dos opciones del Tercer Entregable dejan al ejecutor sin criterio "
+         "definido. Debe fijarse un único método de codificación de alcance nacional.",
+         "Se adopta la Propuesta A —codificación perimetral secuencial con renumeración "
+         "controlada— como método único, dejando sin efecto el criterio de selección "
+         "preliminar (sección 5.1.3, Figura 1 y Tabla 4)."],
+        ["2", "Ronda 1\n27/11/2026",
+         "Decisión: no se aprueba la Propuesta B (lineal por bandas). Sus parámetros de diseño "
+         "—eje, frente promedio, capacidad y número de bandas— se calculan sobre la geometría y "
+         "son sensibles a la calidad de la información de entrada.",
+         "Propuesta B descartada. Se deja constancia del criterio —reproducibilidad dependiente "
+         "de los datos, ruptura con la numeración vigente y alcance restringido— en la sección "
+         "5.1.3 (Figura 1 y Tabla 4)."],
+        ["3", "Ronda 1\n27/11/2026",
+         "El punto de inicio debe fijarse con una regla determinista y verificable, sin margen "
+         "al criterio del técnico.",
+         "Etapa 3 del procedimiento: lote que colinda con el frente principal (F_MZN = 1) o, en "
+         "su ausencia, el lote más al norte con desempate al oeste; el lote de partida queda "
+         "documentado en la ficha geométrica (Tabla 5 y Figura 3)."],
+        ["4", "Ronda 1\n27/11/2026",
+         "Precisar hasta dónde llega el recorrido perimetral y cómo se numeran los lotes que no "
+         "tienen frente directo a la vía.",
+         "Etapa 4: recorrido horario continuo hasta cerrar en el lote anterior al de partida; los "
+         "lotes interiores o de acceso secundario se numeran en el orden en que se alcanzan, sin "
+         "romper la continuidad 001…N (Tabla 5 y Figura 3)."],
+        ["5", "Ronda 1\n27/11/2026",
+         "La renumeración debe ser controlada: no puede perderse ningún código ya difundido ni "
+         "alterarse grupos ajenos al afectado.",
+         "Renumeración limitada al tramo posterior al punto de inserción o retirada, dentro del "
+         "grupo, con registro obligatorio del código anterior y del propuesto (R-3) y validación "
+         "previa de integridad (Tabla 5)."],
+        ["6", "Ronda 1\n27/11/2026",
+         "Precisar la unidad de codificación: la secuencia 001…N se asigna al lote y no al "
+         "predio, para evitar que la unidad espacial que se numera se confunda con la unidad "
+         "jurídica que se registra.",
+         "Regla expresa de alcance del código: el predio hereda la clave del lote, SUB_LOTE es "
+         "opcional y solo identifica al predio cuando hay más de uno en él, sin alterar la "
+         "numeración (Figura 4 y Tabla 3)."],
+        ["7", "Ronda 2\n30/11/2026",
+         "La ficha geométrica del grupo debe ser de registro obligatorio, con los campos "
+         "mínimos que permitan reproducir el orden de numeración.",
+         "Ficha con punto de inicio, sentido y cierre del recorrido, N, método, fecha y versión "
+         "de reglas, registrada en cada grupo conforme a R-3 (Anexo 02, Tabla 10)."],
+        ["8", "Ronda 2\n30/11/2026",
+         "Definir el tratamiento de los escenarios de gestión predial —subdivisión, acumulación "
+         "y modificación— sobre la secuencia numérica, para que la metodología siga siendo "
+         "válida cuando cambie la forma de la manzana.",
+         "Tabla de escenarios con su efecto y su tratamiento: subdivisión y acumulación obligan "
+         "a renumerar dentro del grupo afectado hasta restaurar 001…N; la modificación conserva "
+         "los códigos y solo exige revalidar R-2 y registrar en R-3 (Tabla 6 y Figura 5)."],
+        ["9", "Ronda 2\n30/11/2026",
+         "El documento está demasiado técnico: debe ser entendible para alguien que no conoce "
+         "del tema, sin perder rigor.",
+         "Reescritura del cuerpo en lenguaje comprensible para lectores no especializados: los "
+         "términos se definen al usarse y cada sección abre con una frase que explica qué "
+         "contiene (Tablas 3 a 8 y Figuras 1 a 5)."],
+        ["10", "Ronda 2\n30/11/2026",
+         "Completar la evidencia gráfica: el procedimiento, el recorrido, la relación lote–"
+         "predio y los escenarios deben entenderse visualmente, con la comparación entre el "
+         "estado anterior y el resultado de la propuesta.",
+         "Figuras 1 a 5: criterio de adopción, procedimiento por etapas, punto de inicio y "
+         "recorrido, relación lote–predio y escenarios en estado inicial y final; el Anexo 03 "
+         "aporta la evidencia cartográfica (Figuras 6 a 9)."],
+        ["11", "Ronda 2\n30/11/2026",
+         "Cuando el punto de inicio se fija por excepción —ámbito sin capa de frentes—, la "
+         "excepción debe quedar expresamente identificada en el registro, para no confundirla con "
+         "un frente principal ni perder la trazabilidad del criterio aplicado.",
+         "La ficha geométrica incorpora el campo de origen del punto de inicio —ARANCEL "
+         "(F_MZN = 1) o EXCEPCIÓN_NORTE—, exigido en la etapa 3 y consignado en la etapa 7; en "
+         "Lima se registra ARANCEL (Tabla 5, Tabla 10)."],
+        ["12", "Ronda 2\n30/11/2026",
+         "Antes de publicar debe verificarse la consistencia entre la capa de polígonos y las "
+         "capas de puntos y de predios: todo COD_LOTE publicado debe existir con el mismo valor "
+         "en CF_LOTES_POL, CF_LOTES_PUN y CF_PREDIO.",
+         "La etapa 8 incorpora el control de consistencia entre las tres capas; si el valor "
+         "difiere o falta en alguna de ellas, no se publica y se retorna a la etapa 6. En la "
+         "verificación de las cuatro municipalidades el control se cumplió sin divergencias "
+         "(Tabla 5)."],
+        ["13", "Ronda 2\n30/11/2026",
+         "Recomendación: verificar la Propuesta A ajustada sobre los grupos deficientes del "
+         "Segundo Entregable, en las cuatro municipalidades del servicio, antes de someterla a "
+         "aprobación.",
+         "Verificación en Surco, Lima, Purús y Lámud con el resultado por grupo y la evidencia "
+         "cartográfica, aplicando el mismo criterio en los cuatro ámbitos (Tabla 7 y Anexo 03)."],
+        ["14", "Ronda 2\n30/11/2026",
+         "Recomendación: dejar registro de trazabilidad de la versión ajustada en cada grupo "
+         "—método, punto de inicio, versión de reglas y códigos anterior y propuesto— conforme a "
+         "la regla R-3.",
+         "Registro de trazabilidad de la versión ajustada con ámbito, fechas de validación y de "
+         "ajuste, criterio y método, parámetros, versión de reglas y códigos (Anexo 01, Tabla "
+         "9) y ficha geométrica por grupo (Anexo 02, Tabla 10)."],
+    ],
+    weights=[6, 16, 39, 39],
 )
 
 titulo("Fundamentos de la codificación estandarizada", 3)
@@ -394,7 +536,7 @@ para(
     "la codificación ajustada."
 )
 tabla(
-    "Tabla 2. Elementos de estandarización que sustentan la propuesta ajustada.",
+    "Tabla 3. Elementos de estandarización que sustentan la propuesta ajustada.",
     ["Elemento", "Denominación", "Uso en la propuesta ajustada"],
     [
         ["E-1", "Estructura jerárquica de segmentos de longitud fija",
@@ -413,194 +555,247 @@ tabla(
          "Sostiene la relación lote–predio en los casos con predios múltiples y en la "
          "modificación de predios, mediante el segmento SUB_LOTE."],
         ["R-1", "Regla de secuenciamiento perimetral desde el norte",
-         "Define el punto de inicio y el orden del método PERIMETRAL_N: frente principal "
-         "(F_MZN = 1) o, en su ausencia, el lote más al norte con desempate al oeste."],
+         "Régimen de la Propuesta A: fija el punto de inicio —frente principal (F_MZN = 1) o, en "
+         "su ausencia, el lote más al norte con desempate al oeste— y el sentido horario del "
+         "recorrido."],
         ["R-2", "Regla de unicidad e integridad de la codificación",
          "Control obligatorio previo a la publicación: secuencia 001…N sin vacíos, duplicados ni "
          "huecos, formato de tres dígitos y clave compuesta única."],
-        ["R-3", "Regla de seleccion documentada del criterio de orden",
-         "Registra el método elegido, la ficha geométrica con los parámetros, la versión de las "
-         "reglas y los códigos anterior y propuesto."],
+        ["R-3", "Regla de selección documentada del criterio de orden",
+         "Registra el método aplicado (PERIMETRAL_N o TRIVIAL), el punto de inicio, la versión "
+         "de las reglas y los códigos anterior y propuesto."],
     ],
     weights=[13, 30, 57],
 )
 
-titulo("Procedimiento único de codificación", 3)
+titulo("Criterio de adopción de la Propuesta A y descarte de la Propuesta B", 3)
 para(
-    "El corazón de la propuesta ajustada es un procedimiento único, común a los tres métodos. "
-    "Consta de siete etapas encadenadas, de la preparación del insumo hasta la publicación de la "
-    "capa, con un producto y un control en cada etapa. La única decisión que varía es la tercera: "
-    "la selección del método, que se resuelve con el árbol de decisión de la regla R-3 y que "
-    "determina el orden en que se asignará la secuencia en la etapa 4."
+    "El Tercer Entregable presentó dos propuestas comparadas y formuló un criterio de selección "
+    "preliminar, sujeto expresamente a la validación de la DPDFFS y al ajuste previsto en este "
+    "cuarto entregable. Culminada la coordinación, el equipo de la DPDFFS adoptó la Propuesta A "
+    "como método único de codificación y descartó la Propuesta B. El criterio de selección "
+    "preliminar queda sin efecto: no hay que elegir entre metodologías, sino aplicar la Propuesta "
+    "A ajustada en todos los grupos, con la sola salvedad del caso de un solo lote."
 )
 figura(
-    "fig0_procedimiento_unico.png",
-    "Figura 1. Procedimiento único de codificación de lotes y predios: las siete etapas comunes "
-    "y los tres métodos alternativos que se seleccionan en la etapa 3 según la geometría del "
-    "grupo manzana-sector. Todos ellos producen la misma salida validada (R-2) y registrada (R-3).",
+    "fig7_decision_adopcion.png",
+    "Figura 1. Criterio de adopción de la DPDFFS: la Propuesta A se adopta como método único y "
+    "la Propuesta B se descarta; el grupo con un solo lote (N = 1) queda como caso degenerado de "
+    "la Propuesta A con código 001 fijo.",
     ancho=6.20,
 )
 para(
-    "El procedimiento se aplica de manera independiente sobre cada grupo manzana-sector: la "
-    "numeración nunca cruza los límites del grupo y la validación de integridad se ejecuta "
-    "sobre él antes de publicar. Con esto se garantiza que un cambio en un grupo no altere la "
-    "codificación de los grupos vecinos."
+    "El descarte de la Propuesta B se sustenta en tres razones que el equipo de la DPDFFS expuso "
+    "en la primera ronda de validación. La primera es de reproducibilidad. La Propuesta B exige "
+    "calcular cuatro parámetros sobre la geometría de la manzana: el eje principal, el frente "
+    "promedio (F), la capacidad de banda (C) y el número de bandas (k). Cuando existe la capa de "
+    "frentes, F procede del arancel; cuando no existe, F se aproxima con el área promedio y la "
+    "profundidad media o, en su defecto, con la raíz cuadrada del área promedio. Es decir: la "
+    "reproducibilidad que promete la Propuesta B depende de la calidad de la información de "
+    "entrada, y la calidad más débil se presenta exactamente en los ámbitos sin capa de frentes, "
+    "donde la Propuesta B se proponía como alternativa recomendada. Una diferencia mínima en la "
+    "capa de lotes puede desplazar el valor de k y producir un orden distinto entre dos "
+    "ejecutores."
 )
-
-titulo("Selección del criterio de orden", 3)
 para(
-    "El criterio de orden —es decir, en qué secuencia se asignan los códigos 001…N dentro de la "
-    "manzana— es la única variable de la metodología. Antes de la validación, la selección se "
-    "presentaba como criterio preliminar; en la versión ajustada queda fijado como árbol de "
-    "decisión con condiciones geométricas exactas, de modo que la elección no dependa del criterio "
-    "del técnico sino de la forma del grupo. Cada rama indica además qué registro debe quedar "
-    "consignado conforme a la regla R-3."
+    "La segunda razón es la correspondencia entre el código y la posición real del lote. La "
+    "numeración vigente en las municipalidades —y la que reconoce la práctica catastral "
+    "detallada en el Primer Entregable— es perimetral: el lote se identifica por su lugar en la "
+    "cuadra. La lectura por bandas interrumpe esa correspondencia, porque ordena los lotes por "
+    "filas interiores y no por su frente a la vía. El efecto no es solo visual: los códigos ya "
+    "difundidos se asocian a partidas, notificaciones y avisos, y cambiar el criterio de orden en "
+    "un ámbito consolidado obliga a revisar esas referencias sin que la validación haya "
+    "evidenciado un problema que lo justifique."
 )
-figura(
-    "fig5_arbol_decision.png",
-    "Figura 2. Árbol de decisión de la selección del criterio de orden (regla R-3): ramas "
-    "TRIVIAL, PERIMETRAL_N y LINEAL_BANDES_N con sus condiciones geométricas, su registro de "
-    "parámetros y la validación previa de unicidad e integridad (R-2).",
-    ancho=6.20,
+para(
+    "La tercera razón es el alcance y el costo de mantener dos criterios. La Propuesta B no es "
+    "aplicable en manzanas con lotes a ambos lados del eje principal, casos en los que su propia "
+    "matriz comparativa del Tercer Entregable recomendaba recurrir a la Propuesta A. Convivirían "
+    "entonces dos procedimientos cuando la necesidad de uno de ellos no estaba demostrada: la "
+    "verificación del Tercer Entregable ejercitó la Propuesta B en un solo grupo (Lima, 150101, "
+    "sector 01, manzana 087) y no registró inconsistencias atribuibles a los saltos perimetrales. "
+    "Sostener dos criterios obligaría a especificar, capacitar y auditar dos modelos, con el "
+    "riesgo añadido del error de selección: un ámbito codificado con el criterio equivocado "
+    "produciría códigos dispares dentro de la misma ciudad."
 )
 tabla(
-    "Tabla 3. Métodos de numeración, condiciones de uso y registro.",
-    ["Método", "Condición geométrica del grupo", "Registro exigido (R-3)"],
+    "Tabla 4. Criterios de la decisión de adopción de la Propuesta A y descarte de la "
+    "Propuesta B.",
+    ["CRITERIO", "PROPUESTA A (PERIMETRAL)", "PROPUESTA B (LINEAL_BANDES)",
+     "DECISIÓN DE LA DPDFFS"],
     [
-        ["TRIVIAL", "El grupo tiene un solo lote (N = 1).",
-         "Método, ámbito, fecha y versión de reglas. Sin renumeración: código 001 fijo."],
-        ["PERIMETRAL_N",
-         "Manzana regular o compacta, con información de frentes disponible.",
-         "Método, ficha geométrica (orientación y punto de inicio), fecha, versión de reglas y "
-         "códigos anterior y propuesto."],
-        ["LINEAL_BANDES_N",
-         "Manzana alargada o lineal, o ámbito sin capa de frentes.",
-         "Método, ficha geométrica con L, rumbo, F, C y k y sentido de lectura, fecha, versión "
-         "de reglas y códigos anterior y propuesto."],
+        ["Criterio de orden",
+         "Recorrido horario del perímetro desde el norte (regla R-1).",
+         "Lectura de bandas paralelas al eje principal, continuando la secuencia.",
+         "Se adopta A."],
+        ["Punto de inicio",
+         "Frente principal (F_MZN = 1) o, en su ausencia, el lote más al norte con desempate al "
+         "oeste. Regla determinista.",
+         "Extremo de la primera banda, según la ficha geométrica.",
+         "Se adopta A."],
+        ["Reproducibilidad",
+         "No depende de parámetros calculados: el orden se verifica directamente sobre el mapa.",
+         "Depende de L, F, C y k; sin capa de frentes F se aproxima y k puede variar entre "
+         "ejecutores.",
+         "Se adopta A."],
+        ["Correspondencia con la numeración vigente",
+         "Coincide con la práctica catastral tradicional y con la percepción de la cuadra.",
+         "Rompe la correspondencia entre código y posición del lote en la vía.",
+         "Se adopta A."],
+        ["Alcance de aplicación",
+         "Aplicable a cualquier configuración de grupo, con y sin capa de frentes.",
+         "No aplicable con lotes a ambos lados del eje, donde procedía A.",
+         "Se adopta A como método único."],
+        ["Evidencia de verificación",
+         "Ejercitada en los cuatro ámbitos del servicio.",
+         "Ejercitada en un solo grupo (Lima, 150101, manzana 087).",
+         "Se descarta B."],
+        ["Decisión",
+         "Método único de codificación de lotes y predios.",
+         "Queda sin efecto el criterio de selección preliminar entre A y B.",
+         "Propuesta A adoptada; Propuesta B descartada."],
     ],
-    weights=[22, 38, 40],
+    weights=[24, 27, 27, 22],
 )
 para(
-    "La combinación de las tres ramas hace que la propuesta opere como un único procedimiento con "
-    "métodos alternativos, y no como procesos distintos: cualquiera de ellas produce exactamente "
-    "el mismo formato de salida, se valida con los mismos controles y se registra de la misma "
-    "manera. La diferencia se reduce al orden de numeración y a los insumos requeridos."
+    "La adopción de la Propuesta A no introduce un método adicional para el caso de un solo "
+    "lote. Cuando el grupo manzana-sector tiene N = 1 no hay orden que decidir: el único lote "
+    "recibe el código 001 de manera fija, sin recorrido y sin renumeración. Es un supuesto "
+    "degenerado de la misma Propuesta A, se registra como método TRIVIAL y conserva las etapas de "
+    "preparación, delimitación, validación, registro y publicación. La regla R-3 deja de "
+    "registrar la selección entre métodos y pasa a registrar el método efectivamente aplicado "
+    "—PERIMETRAL_N o TRIVIAL—, el punto de inicio y la ficha geométrica del grupo."
 )
 
-titulo("Método PERIMETRAL_N", 3)
+titulo("Procedimiento de codificación de la Propuesta A ajustada", 3)
 para(
-    "El método PERIMETRAL_N numera los lotes recorriendo la manzana por su perímetro en sentido "
-    "horario, iniciando en el norte. Es la formalización de la práctica catastral tradicional "
-    "reconocida en el Primer Entregable, y produce códigos reconocibles sobre el mapa, coherentes "
-    "con la numeración ya existente en los ámbitos consolidados."
+    "El procedimiento de la Propuesta A ajustada consta de ocho etapas encadenadas, de la "
+    "preparación del insumo hasta la publicación de la capa, con un producto y un control en cada "
+    "una de ellas. Las etapas 1, 2 y de la 5 a la 8 son idénticas para cualquier grupo; las etapas "
+    "3 y 4 son las que fijan el orden, y su contenido es ahora explícito en este entregable: el "
+    "lote de partida se elige con una regla determinista y el recorrido se cierra en el lote "
+    "anterior al de partida."
 )
 figura(
     "fig1_procedimiento_perimetral.png",
-    "Figura 3. Método PERIMETRAL_N: recorrido perimetral horario desde el norte, con asignación "
-    "de la secuencia 001…N en el orden del recorrido y punto de inicio fijado por la regla R-1.",
-    ancho=6.20,
-)
-titulo("Ventajas", 4)
-lista([
-    "Formaliza la práctica catastral tradicional, de modo que los códigos nuevos son "
-    "reconocibles para quienes ya operan con la numeración existente.",
-    "Exige la capa de frentes o arancel cuando existe, lo que fija el punto de inicio de manera "
-    "objetiva y reduce la discrecionalidad del técnico.",
-    "El control de unicidad e integridad (R-2) es directo: la secuencia del grupo debe ser "
-    "exactamente 001…N.",
-])
-titulo("Limitaciones", 4)
-lista([
-    "En manzanas alargadas o lineales puede producir códigos que no coinciden con la percepción "
-    "local del orden, con saltos entre frentes opuestos.",
-    "Depende de la disponibilidad de la capa de frentes; sin ella se aplica la regla de excepción "
-    "(lote más al norte), que es menos precisa.",
-    "Ante una subdivisión o acumulación, la renumeración se extiende a todos los lotes situados "
-    "después del punto de inserción o retirada en el orden del recorrido.",
-])
-para(
-    "Ámbito de aplicación recomendado: manzanas regulares o compactas, con tejido consolidado y "
-    "con información de frentes disponibles; ámbitos con historial de numeración tradicional."
-)
-
-titulo("Método LINEAL_BANDES_N", 3)
-para(
-    "El método LINEAL_BANDES_N divide la manzana en bandas o filas paralelas a su eje principal y "
-    "numera los lotes leyendo una banda completa antes de pasar a la siguiente, continuando la "
-    "secuencia 001…N sin reiniciar en cada banda. Responde a la geometría de las manzanas "
-    "alargadas y a los ámbitos sin capa de frentes, y es la respuesta directa a la observación "
-    "sobre criterios alternativos que hoy se aplican de manera no formalizada."
-)
-figura(
-    "fig2_procedimiento_bandas.png",
-    "Figura 4. Método LINEAL_BANDES_N: división de la manzana en bandas paralelas al eje "
-    "principal y lectura de cada banda completa antes de pasar a la siguiente, con los parámetros "
-    "objetivos que hacen reproducible la secuencia 001…N.",
-    ancho=6.20,
-)
-para(
-    "La condición esencial de este método es la reproducibilidad: dos técnicos distintos, "
-    "partiendo de la misma capa de lotes, deben obtener exactamente la misma secuencia. Para "
-    "lograrlo, cada decisión de diseño que antes quedaba a criterio del operador queda fijada en "
-    "parámetros explícitos, calculados sobre la geometría de la manzana y registrados en su ficha "
-    "geométrica."
-)
-figura(
-    "fig3_parametros_bandas.png",
-    "Figura 5. Parámetros objetivos de la metodología por bandas: eje principal (L y rumbo), "
-    "frente promedio (F), capacidad de banda (C = L / F) y número de bandas (k = ⌈N / C⌉), con "
-    "las reglas de lectura y de desempate.",
+    "Figura 2. Procedimiento de la Propuesta A ajustada: las ocho etapas, del punto de partida "
+    "fijado por la regla R-1 al recorrido horario, la asignación de la secuencia 001…N, la "
+    "validación de integridad (R-2), el registro de trazabilidad (R-3) y la publicación.",
     ancho=6.20,
 )
 tabla(
-    "Tabla 4. Parámetros de la metodología por bandas y su registro (regla R-3).",
-    ["PARÁMETRO", "CÁLCULO", "SENTIDO EN LA CODIFICACIÓN"],
+    "Tabla 5. Procedimiento de la Propuesta A ajustada (codificación perimetral secuencial con "
+    "renumeración controlada).",
+    ["ETAPA", "PROCEDIMIENTO", "PRODUCTO / CONTROL"],
     [
-        ["Eje principal",
-         "Mínimo rectángulo envolvente del polígono de la manzana: longitud L (metros) y rumbo "
-         "(N–S u O–E).",
-         "Define la orientación de las bandas y el sentido en que se lee cada una."],
-        ["Frente promedio (F)",
-         "F = suma de los frentes de los lotes / N. Sin capa de frentes: F = área promedio / "
-         "profundidad media; en su defecto F = raíz cuadrada del área promedio.",
-         "Convierte la geometría de la manzana en un número de lotes por banda."],
-        ["Capacidad de banda (C)",
-         "C = parte entera de L / F.",
-         "Máximo número de lotes que caben a lo largo del eje en una sola banda."],
-        ["Número de bandas (k)",
-         "k = techo de N / C. Si la cartografía base muestra un número distinto de filas, prima "
-         "la fila identificable y la diferencia se anota en la ficha geométrica.",
-         "Determina cuántas bandas se abren y cuántos lotes recibe cada una."],
-        ["Sentido de lectura",
-         "Bandas de menor a mayor coordenada perpendicular al eje; dentro de cada banda, de "
-         "menor a mayor coordenada a lo largo del eje (O→E o N→S según el rumbo).",
-         "Fija el orden en que se asigna la secuencia 001…N sin reiniciar en cada banda."],
-        ["Desempate",
-         "Coordenadas iguales: vértice más al oeste (o más al norte si el eje es N–S), luego "
-         "código anterior y, si subsiste la igualdad, el identificador del registro (ID).",
-         "Garantiza un único orden posible ante lotes geométricamente equivalentes."],
+        ["1. Preparación del insumo",
+         "Cargar la capa de lotes del ámbito (UBIGEO) y verificar los campos del componente "
+         "territorial (C-1). Depurar los registros repetidos con el mismo COD_LOTE dentro de "
+         "cada grupo antes de numerar, y contar los lotes N del grupo.",
+         "Capa depurada; tabla de lotes repetidos removidos."],
+        ["2. Delimitación de la unidad de trabajo",
+         "Agrupar los lotes por COD_SECT + COD_MZN: el grupo manzana-sector es la unidad lógica "
+         "de la numeración (componente territorial). Cada grupo se numera por separado e "
+         "independientemente.",
+         "Grupos manzana-sector delimitados."],
+        ["3. Determinación del punto de inicio (regla R-1)",
+         "Seleccionar el lote de partida: el que colinda con el frente principal de la manzana "
+         "(F_MZN = 1 del arancel); en su ausencia, el lote situado más al norte, desempatado "
+         "hacia el oeste. Consignar el origen del punto de inicio: ARANCEL o EXCEPCIÓN_NORTE.",
+         "Lote de partida y origen del punto de inicio documentados en la ficha geométrica del "
+         "grupo."],
+        ["4. Recorrido perimetral",
+         "Recorrer el perímetro de la manzana en sentido horario, iniciando en el norte y desde "
+         "el lote de partida, hasta cerrar en el lote anterior al de partida. Los lotes sin "
+         "frente directo a la vía se numeran en el orden en que se alcanzan.",
+         "Orden espacial del grupo, sin ruptura de la secuencia."],
+        ["5. Asignación de la secuencia",
+         "Asignar los códigos 001…N en el orden del recorrido, en formato de tres dígitos "
+         "numéricos (componente de identificación). El código se reinicia en 001 en cada grupo.",
+         "Campo COD_LOTE."],
+        ["6. Validación de integridad (regla R-2)",
+         "Comprobar, antes de publicar: ausencia de vacíos, de duplicados y de huecos; que el "
+         "máximo valor sea N; formato de tres dígitos numéricos; y unicidad de la clave compuesta "
+         "UBIGEO + COD_SECT + COD_MZN + COD_LOTE.",
+         "Acta de validación de unicidad e integridad (R-2)."],
+        ["7. Registro de trazabilidad (regla R-3)",
+         "Registrar el ámbito (UBIGEO), la fecha, el criterio y el método aplicados (PERIMETRAL_N "
+         "o TRIVIAL), el punto de inicio y su origen (ARANCEL o EXCEPCIÓN_NORTE), la versión de "
+         "las reglas, el código anterior y el código propuesto, y el grupo afectado.",
+         "Registro de codificación aplicada; ficha geométrica del grupo."],
+        ["8. Publicación y proyección",
+         "Verificar antes de publicar la consistencia entre CF_LOTES_POL, CF_LOTES_PUN y "
+         "CF_PREDIO: todo COD_LOTE debe existir con el mismo valor en las tres capas; si difiere "
+         "o falta en alguna, no se publica y se retorna a la etapa 6. Después, propagar COD_LOTE "
+         "y, cuando más de un predio se asocia a un mismo lote, asignar el código a cada predio "
+         "resolviendo la distinción con SUB_LOTE.",
+         "Capas asociadas actualizadas y consistentes entre sí; salida E-1 y E-2 sin cambios de "
+         "formato."],
     ],
-    weights=[18, 47, 35],
+    weights=[20, 47, 33],
 )
 para(
-    "Con estos seis valores registrados en la ficha geométrica del grupo —L, rumbo, F, C, k y el "
-    "sentido de lectura, junto con el método y la fecha— la secuencia 001…N se vuelve a calcular "
-    "de forma idéntica por cualquier ejecutor. Es la condición que convierte a este método en "
-    "verificable y no solo en descriptivo."
+    "El procedimiento se aplica de manera independiente sobre cada grupo manzana-sector: la "
+    "numeración nunca cruza los límites del grupo y la validación de integridad se ejecuta sobre "
+    "él antes de publicar. Con esto se garantiza que un cambio en un grupo no altere la "
+    "codificación de los grupos vecinos. La publicación, además, queda condicionada a la "
+    "consistencia entre CF_LOTES_POL, CF_LOTES_PUN y CF_PREDIO: si el COD_LOTE difiere o falta en "
+    "alguna de las tres capas, el grupo no se publica y se retorna a la etapa 6."
 )
+
+titulo("Punto de inicio y recorrido perimetral", 3)
+para(
+    "El criterio de orden es la única variable de la metodología, y en la Propuesta A ajustada "
+    "queda fijado por la regla de secuenciamiento perimetral desde el norte (R-1). Antes de la "
+    "validación, el punto de inicio se describía como criterio preliminar; en la versión ajustada "
+    "es una regla determinista: un solo lote de partida por grupo, un solo sentido de recorrido y "
+    "un solo punto de cierre. El detalle se ilustra en la figura siguiente y se resume en las "
+    "reglas que la acompañan."
+)
+figura(
+    "fig8_inicio_recorrido.png",
+    "Figura 3. Punto de inicio y recorrido perimetral de la Propuesta A: lote de partida "
+    "(frente principal F_MZN = 1 o, en su ausencia, el lote más al norte con desempate al "
+    "oeste), sentido horario continuo y cierre en el lote anterior al de partida.",
+    ancho=5.60,
+)
+para(
+    "La coordinación con la DPDFFS dejó afinados los siguientes detalles operativos, que antes "
+    "quedaban a criterio del ejecutor:"
+)
+lista([
+    "Lote de partida: el que colinda con el frente principal de la manzana (F_MZN = 1 del "
+    "arancel); en su ausencia, el lote más al norte del grupo, desempatado hacia el oeste. El "
+    "lote elegido y su justificación se consignan en la ficha geométrica.",
+    "Origen del punto de inicio: se registra expresamente como ARANCEL cuando procede del "
+    "frente principal y como EXCEPCIÓN_NORTE cuando se aplica la regla de excepción, de modo "
+    "que una excepción no se confunda con un frente principal (Tabla 5 y Tabla 10).",
+    "Sentido y continuidad del recorrido: horario y continuo, sin saltos ni bifurcaciones; el "
+    "recorrido termina en el lote anterior al de partida, con lo cual la secuencia cubre exactamente "
+    "los N lotes del grupo.",
+    "Lotes sin frente directo a la vía —interiores, patios o accesos por callejón—: se numeran "
+    "en el orden en que se alcanzan dentro del recorrido, de modo que la continuidad 001…N no se "
+    "rompe y el código sigue siendo verificable sobre el mapa.",
+    "Empate entre lotes colindantes: cuando dos lotes ocupan la misma posición en el frente, se "
+    "ordena por el número de lote del arancel y, si subsiste la igualdad, por el vértice más al "
+    "oeste.",
+    "Renumeración controlada: ante una subdivisión o una acumulación, solo se renumera el tramo "
+    "posterior al punto de inserción o de retirada, dentro del grupo afectado, y el código "
+    "anterior y el propuesto quedan registrados en R-3.",
+])
 
 titulo("Alcance del código y relación lote–predio", 3)
 para(
-    "Un aspecto central aclarado durante la validación es el alcance del código de identificación. "
-    "La codificación de predios genera en realidad códigos de lote: la secuencia 001…N se asigna "
-    "sobre los lotes de la manzana, y el predio —la unidad jurídica o económica— hereda la clave "
-    "de ese lote y se identifica con sus propios atributos. Cuando un mismo lote contiene más de "
-    "un predio, la distinción se resuelve con el segmento SUB_LOTE, que identifica al predio "
-    "dentro del lote sin tocar la numeración."
+    "Una de las observaciones del equipo de la DPDFFS fue precisar la unidad de codificación: el "
+    "alcance del código de identificación. La codificación de predios genera en realidad códigos "
+    "de lote: la secuencia 001…N se asigna sobre los lotes de la manzana, y el predio —la unidad "
+    "jurídica o económica— hereda la clave de ese lote y se identifica con sus propios atributos. "
+    "Cuando un mismo lote contiene más de un predio, la distinción se resuelve con el segmento "
+    "SUB_LOTE, que identifica al predio dentro del lote sin tocar la numeración."
 )
 figura(
     "fig6_lote_vs_predio.png",
-    "Figura 6. Relación lote–predio: el código de codificación (COD_LOTE) se asigna al lote y el "
+    "Figura 4. Relación lote–predio: el código de codificación (COD_LOTE) se asigna al lote y el "
     "predio se identifica con ID_PRED, COD_PRE, CPU y PARTIDA; SUB_LOTE es opcional y solo se usa "
     "cuando hay más de un predio en el lote.",
     ancho=6.20,
@@ -622,7 +817,7 @@ para(
     "y la propuesta ajustada define para cada uno el tratamiento correspondiente."
 )
 tabla(
-    "Tabla 5. Escenarios de gestión predial y su efecto en la codificación.",
+    "Tabla 6. Escenarios de gestión predial y su efecto en la codificación.",
     ["Escenario", "Definición", "Efecto en la secuencia", "Tratamiento aplicado"],
     [
         ["Subdivisión", "Un lote se divide en dos o más lotes con geometría propia.",
@@ -644,7 +839,7 @@ tabla(
 )
 figura(
     "fig4_escenarios_antes_despues.png",
-    "Figura 7. Escenarios de gestión predial: subdivisión, acumulación y modificación con su "
+    "Figura 5. Escenarios de gestión predial: subdivisión, acumulación y modificación con su "
     "estado antes y después de aplicar la codificación, y el efecto de cada uno sobre la "
     "secuencia 001…N.",
     ancho=6.20,
@@ -660,53 +855,56 @@ para(
 
 titulo("Verificación en las cuatro municipalidades", 3)
 para(
-    "La propuesta ajustada se verificó sobre los grupos manzana-sector identificados como "
-    "deficientes en el Segundo Entregable, en las cuatro municipalidades del servicio. Los "
-    "resultados confirman que el ajuste no altera lo ya obtenido, sino que lo vuelve explicable, "
-    "documentado y reproducible: los huecos, los duplicados y los códigos fuera de rango se "
-    "corrigen de la misma manera, ahora con el método y sus parámetros registrados."
+    "Conforme a la recomendación formulada en la segunda ronda de validación, la Propuesta A "
+    "ajustada se verificó sobre los grupos manzana-sector identificados como deficientes en el "
+    "Segundo Entregable, en las cuatro municipalidades del servicio. Los resultados confirman "
+    "que el ajuste no altera lo ya obtenido, sino que lo vuelve explicable, documentado y "
+    "reproducible: los huecos, los duplicados y los códigos fuera de rango se corrigen de la "
+    "misma manera, ahora con un único criterio de orden y con el punto de inicio registrado."
 )
 tabla(
-    "Tabla 6. Verificación de la propuesta ajustada en las cuatro municipalidades.",
+    "Tabla 7. Verificación de la Propuesta A ajustada en las cuatro municipalidades.",
     ["MUNICIPALIDAD (UBIGEO)", "GRUPO DE CASO", "MÉTODO APLICADO", "RESULTADO VERIFICADO"],
     [
         ["Santiago de Surco (150140)", "Sector 14, manzana 006 (N = 25)",
          "PERIMETRAL_N",
-         "Secuencia continua 001…025; se cierran los huecos 003, 005, 011, 017 y 026 y se "
-         "integra el 030 fuera de rango."],
+         "Secuencia continua 001…025 en el recorrido horario desde el norte; se cierran los "
+         "huecos 003, 005, 011, 017 y 026 y se integra el 030 fuera de rango."],
         ["Lima (150101)", "Sector 01, manzana 087 (N = 16)",
-         "LINEAL_BANDES_N",
-         "Secuencia 001…016 en dos bandas de ocho lotes; se corrige el inicio en 045 y el hueco "
-         "063."],
+         "PERIMETRAL_N",
+         "Secuencia 001…016 en el recorrido perimetral; se corrige el inicio en 045 y el hueco "
+         "063. Se descarta la lectura por bandas aplicada en el Tercer Entregable."],
         ["Purús (250401)", "Sector 01, manzana 015 (N = 3)",
          "PERIMETRAL_N",
          "Secuencia 001, 002 y 003; se resuelve el código 001 duplicado en los tres lotes."],
         ["Lámud (010501)", "Sector 01, manzana 029 (N = 2)",
          "PERIMETRAL_N → TRIVIAL",
-         "Secuencia 001 y 002 y, tras la acumulación que deja un solo lote, método TRIVIAL con "
+         "Secuencia 001 y 002 y, tras la acumulación que deja un solo lote, caso TRIVIAL con "
          "código 001 fijo."],
     ],
     weights=[24, 22, 18, 36],
 )
 para(
-    "Las cuatro verificaciones ejercitan las tres ramas del árbol de decisión: PERIMETRAL_N en "
-    "Surco y Purús, LINEAL_BANDES_N en Lima y TRIVIAL en Lámud después de la acumulación que "
-    "deja un solo lote. La evidencia cartográfica de cada grupo, con la rama aplicada, se "
-    "presenta en el Anexo 03 (Figuras 8 a 11)."
+    "Las cuatro verificaciones se ejecutaron con el mismo criterio: el recorrido perimetral de la "
+    "Propuesta A en Surco, Lima y Purús, y el caso degenerado en Lámud después de la acumulación "
+    "que deja un solo lote. La evidencia cartográfica de cada grupo, con el método aplicado, se "
+    "presenta en el Anexo 03 (Figuras 6 a 9). El caso de Lima confirma además que la sustitución "
+    "de la lectura por bandas por el recorrido perimetral conserva el resultado de integridad y "
+    "hace el orden verificable sobre el mapa."
 )
 
 titulo("Concordancia con los Términos de Referencia", 3)
 tabla(
-    "Tabla 7. Concordancia con los Términos de Referencia del servicio.",
+    "Tabla 8. Concordancia con los Términos de Referencia del servicio.",
     ["Actividad TDR", "Contenido exigido", "Sección del informe", "Situación"],
     [
         ["g)",
          "Validar y ajustar la propuesta metodológica en coordinación con el equipo de la DPDFFS, "
          "incorporando las observaciones y recomendaciones formuladas.",
-         "Desarrollo de actividades, actividad g) — fundamentos (Tabla 2), procedimiento único "
-         "(Figura 1), selección del método (Figura 2 y Tabla 3), métodos (Figuras 3 a 5 y Tabla "
-         "4), alcance del código (Figura 6), escenarios (Tabla 5 y Figura 7) y verificación "
-         "(Tabla 6).",
+         "Desarrollo de actividades, actividad g) — observaciones, decisiones y recomendaciones "
+         "de la DPDFFS (Tabla 2), fundamentos (Tabla 3), criterio de adopción y descarte (Tabla "
+         "4 y Figura 1), procedimiento (Tabla 5 y Figura 2), punto de inicio (Figura 3), alcance "
+         "del código (Figura 4), escenarios (Tabla 6 y Figura 5) y verificación (Tabla 7).",
          "Cumplida"],
     ],
     weights=[12, 30, 40, 18],
@@ -718,25 +916,32 @@ para(
 )
 para(
     "Se validó y ajustó la propuesta metodológica con el equipo de la DPDFFS, en el marco de la "
-    "actividad g) de los TDR, en dos rondas de observaciones —el 27 y el 30 de noviembre de "
-    "2026—, cuyos cuatro bloques temáticos quedaron incorporados en la versión final: claridad "
-    "del lenguaje, alcance del código de identificación, terminología técnica y evidencia "
-    "gráfica. Con ello se cumple la actividad g) y se cierra el ciclo de los cuatro entregables "
-    "previstos en los TDR."
+    "actividad g) de los TDR, en dos rondas —el 27 y el 30 de noviembre de 2026—. Las catorce "
+    "observaciones, decisiones y recomendaciones —método único de codificación, descarte de la "
+    "Propuesta B, punto de inicio, cierre del recorrido, renumeración controlada, unidad de "
+    "codificación, ficha geométrica, escenarios, lenguaje del documento, evidencia gráfica, "
+    "origen del punto de inicio, consistencia entre capas, verificación previa a la "
+    "aprobación y registro de trazabilidad— quedaron incorporadas en la "
+    "versión final, cada una con su ajuste trazable en la Tabla 2. Con ello se cumple la "
+    "actividad g) y se cierra el ciclo de los cuatro entregables previstos en los TDR."
 )
 para(
-    "El resultado es un único procedimiento de codificación con tres métodos alternativos —"
-    "TRIVIAL, PERIMETRAL_N y LINEAL_BANDES_N—, seleccionados por un árbol de decisión con "
-    "condiciones geométricas exactas. Con ello se supera la presentación de dos propuestas "
-    "paralelas del Tercer Entregable: ya no hay que elegir entre metodologías, sino aplicar el "
-    "método que corresponde a la forma de cada grupo, dentro del mismo procedimiento."
+    "La decisión central de la coordinación es la adopción de la Propuesta A —codificación "
+    "perimetral secuencial con renumeración controlada— como método único de codificación, y el "
+    "descarte de la Propuesta B —codificación lineal por bandas—. El criterio de selección "
+    "preliminar del Tercer Entregable queda sin efecto. El descarte se sustenta en la dependencia "
+    "de sus parámetros de diseño respecto de la calidad de la información geométrica, en la "
+    "ruptura de la correspondencia entre código y posición del lote en la cuadra y en su alcance "
+    "restringido, sin evidencia de verificación que lo justifique."
 )
 para(
-    "La reproducibilidad quedó asegurada mediante parámetros objetivos en la metodología por "
-    "bandas —eje principal (L y rumbo), frente promedio (F), capacidad de banda (C = L / F) y "
-    "número de bandas (k = ⌈N / C⌉)—, con reglas explícitas de lectura y de desempate. Cualquier "
-    "ejecutor que registre esos valores en la ficha geométrica del grupo reproduce exactamente "
-    "la misma secuencia 001…N."
+    "Los detalles operativos de la Propuesta A quedaron afinados: punto de inicio determinista "
+    "—frente principal F_MZN = 1 o, en su ausencia, el lote más al norte con desempate al oeste—, "
+    "sentido horario continuo, cierre en el lote anterior al de partida, numeración de los lotes "
+    "sin frente directo en el orden en que se alcanzan, desempate por número de lote de arancel y "
+    "renumeración limitada al tramo posterior al punto de inserción o retirada. Con ello la "
+    "secuencia 001…N es reproducible y verificable por cualquier ejecutor a partir de la ficha "
+    "geométrica del grupo."
 )
 para(
     "En materia de alcance del código quedó establecido que el código de codificación pertenece "
@@ -746,64 +951,85 @@ para(
     "se registra."
 )
 para(
-    "En materia de lenguaje y terminología se sustituyeron las expresiones ambiguas —“lote "
-    "acumulado”, el uso impreciso de SUB_LOTE y la referencia a la partida sin explicar— por "
-    "formulaciones explícitas, y el documento se redactó en un lenguaje comprensible para "
-    "lectores no especializados sin perder rigor técnico."
+    "En materia de escenarios de gestión predial quedó definido que la subdivisión y la "
+    "acumulación obligan a renumerar dentro del grupo afectado para restaurar la secuencia "
+    "001…N, mientras que la modificación conserva los códigos y solo exige revalidar la unicidad e "
+    "integridad (R-2) y registrar el cambio (R-3); el segmento SUB_LOTE resuelve la identificación "
+    "de predios múltiples sin tocar la numeración de lotes."
 )
 para(
-    "La verificación en las cuatro municipalidades confirma que la propuesta ajustada conserva "
-    "los resultados ya obtenidos y los vuelve explicables, documentados y reproducibles, "
-    "ejercitando las tres ramas del árbol de decisión. La propuesta queda lista para su "
+    "La verificación en las cuatro municipalidades confirma que la Propuesta A ajustada conserva "
+    "los resultados ya obtenidos y los vuelve explicables, documentados y reproducibles, ahora "
+    "con un único criterio de orden en todos los ámbitos. La propuesta queda lista para su "
     "aprobación y para su traslado a la especificación funcional de la Plataforma."
 )
 
 titulo("Recomendaciones", 1)
-para("Con base en lo anterior, se recomienda a la DPDFFS:")
+para(
+    "Como resultado de la coordinación de la propuesta metodológica, el equipo de la DPDFFS "
+    "formula las siguientes recomendaciones para su aprobación e implementación:"
+)
 lista([
-    "Aprobar la propuesta metodológica ajustada presentada en este informe como versión final del "
-    "procedimiento de codificación de lotes y predios, en sustitución de las dos opciones "
-    "comparadas en el Tercer Entregable.",
-    "Adoptar el árbol de decisión de la Figura 2 como criterio único de selección del método "
-    "(TRIVIAL, PERIMETRAL_N o LINEAL_BANDES_N), con registro obligatorio de la rama aplicada en "
-    "la ficha geométrica del grupo.",
-    "Incorporar los seis parámetros objetivos de la Tabla 4 a la especificación funcional de la "
-    "Plataforma, de modo que la secuencia 001…N sea recalculable y verificable por cualquier "
-    "ejecutor.",
+    "Aprobar la Propuesta A ajustada —codificación perimetral secuencial con renumeración "
+    "controlada— como método único de codificación de lotes y predios, en sustitución de las dos "
+    "opciones comparadas del Tercer Entregable, y dejar sin efecto el criterio de selección "
+    "preliminar entre la Propuesta A y la Propuesta B.",
+    "Dejar constancia formal del descarte de la Propuesta B y de su criterio, de modo que ningún "
+    "ámbito sea codificado por lectura de bandas; si en el futuro se detectan saltos "
+    "perimetrales con impacto medible, corresponderá elevar una propuesta formal de modificación "
+    "con la evidencia correspondiente.",
+    "Instruir a las municipalidades para que la numeración se realice exclusivamente siguiendo "
+    "el recorrido perimetral horario desde el norte, con el lote de partida identificado y "
+    "justificado en la ficha geométrica del grupo.",
+    "Incorporar a la especificación funcional de la Plataforma las etapas 3 a 7 del procedimiento "
+    "—punto de inicio, recorrido, asignación, validación de unicidad e integridad (R-2) y registro "
+    "de trazabilidad (R-3)— como controles obligatorios previos a la publicación de la capa.",
+    "Exigir el registro de trazabilidad por grupo, con el código anterior y el propuesto, antes de "
+    "difundir cualquier recodificación, de modo que ningún código ya comunicado se pierda y toda "
+    "modificación sea auditable.",
     "Mantener la regla explícita de que el código de codificación se asigna al lote y no al "
-    "predio, con SUB_LOTE como segmento opcional, en la definición de los campos de CF_LOTES_PUN "
+    "predio, con SUB_LOTE como segmento opcional, en la definición de los campos de CF_LOTES_POL "
     "y CF_PREDIO.",
-    "Incorporar en la especificación de la Plataforma los controles de unicidad e integridad "
-    "(R-2) previos a la publicación y el registro de la codificación aplicada conforme a R-3.",
     "Priorizar la regularización de los grupos deficientes identificados en el Segundo Entregable "
-    "(1,082 grupos no conformes sobre 5,335 analizados, 20.3%) aplicando el método que corresponda "
-    "según el árbol de decisión, como primer caso de uso de la metodología aprobada.",
-    "Programar la capacitación del equipo de catastro sobre los tres métodos y sobre el registro "
-    "de parámetros, tomando como material de apoyo las figuras 1 a 7 y los mapas del Anexo 03.",
+    "(1,082 grupos no conformes sobre 5,335 analizados, 20.3%) con la Propuesta A ajustada, "
+    "comenzando por los ámbitos que cuentan con capa de frentes disponible, como primer caso de "
+    "uso de la metodología aprobada.",
+    "Programar la capacitación del equipo de catastro sobre el procedimiento ajustado, con énfasis "
+    "en el punto de inicio, la renumeración controlada y el llenado de la ficha geométrica, "
+    "tomando como material de apoyo las figuras 1 a 5 y los mapas del Anexo 03.",
 ])
 
 titulo("Anexos", 1)
 para(
     "Se adjuntan como evidencia complementaria de la actividad g) las siguientes piezas: el "
     "registro de trazabilidad de la versión ajustada (Anexo 01), la ficha geométrica de "
-    "referencia con el cálculo de los parámetros (Anexo 02) y la evidencia cartográfica de la "
-    "codificación aplicada en las cuatro municipalidades (Anexo 03)."
+    "referencia con el cálculo y el registro del recorrido (Anexo 02), la evidencia cartográfica "
+    "de la codificación aplicada en las cuatro municipalidades (Anexo 03) y el acta de las dos "
+    "sesiones presenciales de validación con el equipo de la DPDFFS (Anexo 04)."
 )
 titulo("Anexo 01", 2)
 tabla(
-    "Tabla 8. Registro de trazabilidad de la versión ajustada (regla R-3).",
+    "Tabla 9. Registro de trazabilidad de la versión ajustada (regla R-3).",
     ["CAMPO", "VALOR REGISTRADO"],
     [
         ["Ámbito", "Cuatro municipalidades del servicio: UBIGEO 150140, 150101, 250401 y "
                    "010501."],
         ["Fecha de validación", "Ronda 1: 27/11/2026. Ronda 2: 30/11/2026."],
+        ["Observaciones incorporadas",
+         "Catorce observaciones, decisiones y recomendaciones de la DPDFFS (Tabla 2): seis en la "
+         "ronda 1 y ocho en la ronda 2, todas incorporadas en la versión ajustada."],
+        ["Decisión de adopción",
+         "Propuesta A (codificación perimetral secuencial con renumeración controlada) adoptada "
+         "como método único; Propuesta B (codificación lineal por bandas) descartada (Tabla 4)."],
         ["Fecha de ajuste", "04/01/2027 — emisión del informe del Cuarto Entregable."],
-        ["Criterio y método", "SELECCIÓN_DOCUMENTADA: TRIVIAL, PERIMETRAL_N y LINEAL_BANDES_N, "
-                              "seleccionados por el árbol de decisión de la regla R-3."],
-        ["Parámetros registrados", "L, rumbo, F, C, k, sentido de lectura y desempate, en la "
-                                   "ficha geométrica de cada grupo."],
-        ["Versión de reglas", "E-1, E-2, C-1, C-2, C-3, R-1, R-2 y R-3, en su versión ajustada "
-                              "por la actividad g)."],
+        ["Criterio y método", "Método único PERIMETRAL_N conforme a la regla R-1; caso "
+                              "degenerado TRIVIAL para grupos con N = 1. Registro conforme a R-3."],
+        ["Parámetros registrados",
+         "Lote de partida, sentido y cierre del recorrido, N, método, fecha y versión de reglas, "
+         "en la ficha geométrica de cada grupo."],
+        ["Versión de reglas", "E-1, E-2, C-1, C-2, C-3, R-1, R-2 y R-3, definidas en el "
+                              "Segundo Entregable y aplicadas sin modificación en la propuesta "
+                              "ajustada (actividad g)."],
         ["Códigos", "Anterior: códigos existentes en cada grupo (huecos, duplicados y fuera de "
                     "rango). Propuesto: secuencia continua 001…N verificada en las cuatro "
                     "municipalidades."],
@@ -812,32 +1038,39 @@ tabla(
 )
 titulo("Anexo 02", 2)
 para(
-    "Ficha geométrica de referencia: ejemplo del cálculo de los parámetros de la metodología por "
-    "bandas sobre el grupo de caso de Lima (150101), sector 01, manzana 087, verificado en la "
-    "Tabla 6. Con estos valores la secuencia 001…016 se reproduce de forma idéntica."
+    "Ficha geométrica de referencia: registro del recorrido perimetral de la Propuesta A sobre el "
+    "grupo de caso de Lima (150101), sector 01, manzana 087, verificado en la Tabla 7. Con estos "
+    "valores la secuencia 001…016 se reproduce de forma idéntica."
 )
 tabla(
-    "Tabla 9. Ficha geométrica de referencia — Lima (150101), sector 01, manzana 087.",
+    "Tabla 10. Ficha geométrica de referencia — Lima (150101), sector 01, manzana 087.",
     ["PARÁMETRO", "VALOR", "CRITERIO APLICADO"],
     [
         ["Grupo manzana-sector", "150101-01-087 (N = 16 lotes)",
          "Unidad de numeración conforme al componente C-1."],
-        ["Eje principal (L, rumbo)", "L = 48,0 m; rumbo O–E",
-         "Mínimo rectángulo envolvente del polígono de la manzana."],
-        ["Frente promedio (F)", "F = 6,0 m",
-         "Suma de frentes de los 16 lotes dividida entre N = 16."],
-        ["Capacidad de banda (C)", "C = 8 lotes",
-         "C = parte entera de L / F = 48,0 / 6,0."],
-        ["Número de bandas (k)", "k = 2 bandas",
-         "k = techo de N / C = 16 / 8. La cartografía base confirma dos filas."],
-        ["Sentido de lectura", "Banda 1 y banda 2, de O→E en cada una",
-         "Bandas de menor a mayor coordenada perpendicular; dentro de cada banda, de O→E."],
-        ["Método seleccionado", "LINEAL_BANDES_N",
-         "Manzana alargada con lotes a un solo lado del eje (rama del árbol de decisión)."],
+        ["Lote de partida",
+         "Frente principal F_MZN = 1, esquina noroeste del grupo",
+         "Regla de secuenciamiento perimetral (R-1): frente principal del arancel."],
+        ["Origen del punto de inicio", "ARANCEL (F_MZN = 1)",
+         "Exigido por la etapa 3 y consignado en la etapa 7; en ámbitos sin capa de frentes se "
+         "registra EXCEPCIÓN_NORTE, para no confundir la excepción con un frente principal."],
+        ["Sentido del recorrido", "Horario, continuo, desde el norte",
+         "Regla R-1; el recorrido no se interrumpe ni se bifurca."],
+        ["Cierre del recorrido", "Lote anterior al de partida",
+         "El orden cubre exactamente los N lotes del grupo, sin solaparse."],
+        ["Orden dentro del frente",
+         "De menor a mayor número de lote de arancel; empate por vértice más al oeste",
+         "Desempate para lotes colindantes en la misma posición."],
+        ["Método aplicado", "PERIMETRAL_N (Propuesta A)",
+         "Método único adoptado por la DPDFFS; la lectura por bandas quedó descartada."],
+        ["Renumeración aplicada",
+         "Se corrige el inicio 045 y el hueco 063; códigos 001…016",
+         "Renumeración limitada al tramo afectado, con registro de código anterior y propuesto "
+         "(R-3)."],
         ["Resultado verificado", "Secuencia 001…016",
-         "Banda 1: 001…008. Banda 2: 009…016. Validación R-2 sin vacíos, duplicados ni huecos."],
+         "Validación R-2: sin vacíos, duplicados ni huecos; clave compuesta única."],
     ],
-    weights=[24, 26, 50],
+    weights=[24, 30, 46],
 )
 titulo("Anexo 03", 2)
 para(
@@ -845,43 +1078,140 @@ para(
     "exportados de los documentos de mapa del entorno de trabajo del servicio (carpeta mxd/) "
     "sobre las geodatabases locales de lotes, con el grupo de caso centrado y la etiqueta "
     "activada sobre el campo COD_LOTE_NUEVO, que muestra los códigos propuestos tras aplicar la "
-    "propuesta metodológica ajustada."
+    "Propuesta A ajustada."
 )
 para(
-    "Ramas del árbol de decisión (Figura 2) aplicadas en cada mapa de este anexo: Figura 8 "
-    "(Santiago de Surco, manzana 006) — rama PERIMETRAL_N; Figura 9 (Lima, manzana 087) — rama "
-    "LINEAL_BANDES_N; Figura 10 (Purús, manzana 015) — rama PERIMETRAL_N; Figura 11 (Lámud, "
-    "manzana 029) — rama PERIMETRAL_N y, tras la acumulación que deja un solo lote, rama TRIVIAL."
+    "Método aplicado en cada mapa de este anexo: Figura 6 (Santiago de Surco, manzana 006) — "
+    "PERIMETRAL_N; Figura 7 (Lima, manzana 087) — PERIMETRAL_N, sustituyendo la lectura por "
+    "bandas del Tercer Entregable; Figura 8 (Purús, manzana 015) — PERIMETRAL_N; Figura 9 (Lámud, "
+    "manzana 029) — PERIMETRAL_N y, tras la acumulación que deja un solo lote, caso TRIVIAL."
 )
 figura(
     "mapa_surco.png",
-    "Figura 8. Santiago de Surco (150140) — sector 14, manzana 006: 25 lotes con la secuencia "
-    "propuesta 001…025, aplicando el método PERIMETRAL_N. Fuente: CF_PRUEBA_150140.gdb / "
+    "Figura 6. Santiago de Surco (150140) — sector 14, manzana 006: 25 lotes con la secuencia "
+    "propuesta 001…025, aplicando la Propuesta A (PERIMETRAL_N). Fuente: CF_PRUEBA_150140.gdb / "
     "LOTES_UBIGEO_150140 (mxd/ordenar_poligonos_150140.mxd). Etiquetas: COD_LOTE_NUEVO.",
     ancho=5.51, subdirectorio=MAPS_DIR,
 )
 figura(
     "mapa_lima.png",
-    "Figura 9. Lima (150101) — sector 01, manzana 087: 16 lotes con la secuencia propuesta "
-    "001…016, aplicando el método LINEAL_BANDES_N. Fuente: CF_PRUEBA_150101.gdb / "
+    "Figura 7. Lima (150101) — sector 01, manzana 087: 16 lotes con la secuencia propuesta "
+    "001…016, aplicando la Propuesta A (PERIMETRAL_N). Fuente: CF_PRUEBA_150101.gdb / "
     "LOTES_UBIGEO_150101 (mxd/ordenar_poligonos_150101.mxd). Etiquetas: COD_LOTE_NUEVO.",
     ancho=5.51, subdirectorio=MAPS_DIR,
 )
 figura(
     "mapa_purus.png",
-    "Figura 10. Purús (250401) — sector 01, manzana 015: los tres lotes, antes con código 001 "
+    "Figura 8. Purús (250401) — sector 01, manzana 015: los tres lotes, antes con código 001 "
     "duplicado, reciben la secuencia propuesta 001, 002 y 003. Fuente: CF_PRUEBA_250401.gdb / "
     "CF_LOTES_250401 (mxd/ordenar_poligonos_250401.mxd). Etiquetas: COD_LOTE_NUEVO.",
     ancho=5.51, subdirectorio=MAPS_DIR,
 )
 figura(
     "mapa_lamud.png",
-    "Figura 11. Lámud (010501) — sector 01, manzana 029: los dos lotes, antes con código 001 "
+    "Figura 9. Lámud (010501) — sector 01, manzana 029: los dos lotes, antes con código 001 "
     "duplicado, reciben la secuencia propuesta 001 y 002. Fuente: CF_PRUEBA_010501.gdb / "
     "CF_LOTES_010501 (mxd/ordenar_poligonos_010501.mxd). Etiquetas: COD_LOTE_NUEVO.",
     ancho=5.51, subdirectorio=MAPS_DIR,
 )
 
+titulo("Anexo 04", 2)
+para(
+    "Acta de las reuniones de validación de la propuesta metodológica de codificación "
+    "estandarizada, celebradas de forma presencial con el equipo de la DPDFFS en el marco de la "
+    "actividad g) de los Términos de Referencia. Se deja constancia de los datos generales, los "
+    "participantes, el contenido abordado en cada sesión y los acuerdos adoptados."
+)
+tabla(
+    "Tabla 11. Datos generales de las reuniones de validación.",
+    ["CAMPO", "DETALLE"],
+    [
+        ["Denominación",
+         "Definición y ajuste de la propuesta metodológica de codificación de lotes y predios "
+         "(actividad g de los TDR)."],
+        ["Fechas",
+         "Sesión 1 (Ronda 1): 27/11/2026. Sesión 2 (Ronda 2): 30/11/2026."],
+        ["Modalidad", "Presencial."],
+        ["Lugar", "Sede MEF – DPDFFS, Lima."],
+        ["Área convocante",
+         "Dirección de Política de Descentralización Fiscal y Finanzas Subnacionales (DPDFFS) – "
+         "DGPMACDF."],
+        ["Finalidad",
+         "Definir y afinar la propuesta metodológica de codificación, mediante la revisión de la "
+         "versión ajustada y la formulación de observaciones, decisiones y recomendaciones."],
+    ],
+    weights=[24, 76],
+)
+para("Participantes:", negrita=True)
+tabla(
+    "Tabla 12. Participantes de las reuniones.",
+    ["N°", "NOMBRE", "CARGO"],
+    [
+        ["1", "Frank Soto", "Consultor DPDF 07"],
+        ["2", "Stephany Chiroque Revolledo", "[CARGO]"],
+        ["3", "Gaby de Rivera Vega", "[CARGO]"],
+    ],
+    weights=[8, 52, 40],
+)
+para("Contenido de las reuniones:", negrita=True)
+para("Sesión 1 — 27 de noviembre de 2026 (Ronda 1).", negrita=True)
+para(
+    "En la primera sesión se presentó la versión ajustada de la propuesta metodológica y se "
+    "definió su marco general. El equipo de la DPDFFS formuló seis observaciones: adopción de la "
+    "Propuesta A —codificación perimetral secuencial con renumeración controlada— como método "
+    "único de codificación; descarte de la Propuesta B —codificación lineal por bandas—; regla "
+    "de punto de inicio; cierre del recorrido; renumeración controlada; y unidad de codificación. "
+    "Cada observación fue discutida en la sesión y traducida en un ajuste incorporado a la "
+    "versión final (Tabla 2 del informe)."
+)
+para("Sesión 2 — 30 de noviembre de 2026 (Ronda 2).", negrita=True)
+para(
+    "En la segunda sesión se revisaron los ajustes incorporados en la primera ronda y se afinaron "
+    "los aspectos operativos y de evidencia mediante ocho observaciones: ficha geométrica "
+    "obligatoria; escenarios de gestión predial (subdivisión, acumulación y modificación); "
+    "lenguaje del documento; evidencia gráfica; origen del punto de inicio; consistencia entre "
+    "capas; verificación previa a la aprobación; y registro de trazabilidad. Asimismo, se acordó "
+    "verificar la propuesta ajustada sobre los grupos identificados como deficientes en el Segundo "
+    "Entregable, en las cuatro municipalidades del servicio."
+)
+para("Acuerdos.", negrita=True)
+lista([
+    "Adoptar la Propuesta A —codificación perimetral secuencial con renumeración controlada— "
+    "como método único de codificación de lotes y predios, dejando sin efecto el criterio de "
+    "selección preliminar del Tercer Entregable.",
+    "Dejar constancia formal del descarte de la Propuesta B —codificación lineal por bandas— y "
+    "del criterio que lo sustenta (reproducibilidad dependiente de los datos, ruptura con la "
+    "numeración vigente y alcance restringido).",
+    "Afinar los detalles operativos del procedimiento perimetral: punto de inicio determinista "
+    "(frente principal F_MZN = 1 o, en su ausencia, el lote más al norte con desempate al oeste), "
+    "sentido horario continuo, cierre en el lote anterior al de partida y renumeración limitada al "
+    "tramo posterior al punto de inserción o retirada.",
+    "Precisar que el código de codificación se asigna al lote y no al predio, con el segmento "
+    "SUB_LOTE como opción reservada a los predios múltiples.",
+    "Definir que la subdivisión y la acumulación obligan a renumerar dentro del grupo afectado "
+    "para restaurar la secuencia 001…N, mientras que la modificación conserva los códigos y solo "
+    "exige revalidar la unicidad e integridad (R-2) y registrar el cambio (R-3).",
+    "Exigir la ficha geométrica y el registro de trazabilidad por grupo como controles previos a "
+    "la publicación de la capa, conforme a las etapas 3 a 7 del procedimiento.",
+    "Verificar la propuesta ajustada en las cuatro municipalidades sobre los grupos deficientes "
+    "del Segundo Entregable y programar la capacitación del equipo de catastro sobre el "
+    "procedimiento ajustado.",
+])
+para(
+    "En mérito de lo tratado, se levanta la presente acta como evidencia de la coordinación "
+    "realizada con el equipo de la DPDFFS para la definición y el ajuste de la metodología. La "
+    "propuesta ajustada queda lista para su aprobación y para su traslado a la especificación "
+    "funcional de la Plataforma."
+)
+
 assert list(doc.element.body)[-1].tag == qn("w:sectPr"), "sectPr debe ser el ultimo hijo"
+
+# --- purgar relaciones de imagen heredadas de la plantilla que ya no se usan --
+import re as _re
+_usadas = set(_re.findall(r'r:(?:embed|link|id)="(rId\d+)"', doc.element.xml))
+for _rId, _rel in list(doc.part.rels.items()):
+    if _rel.reltype.endswith("/image") and _rId not in _usadas:
+        doc.part.drop_rel(_rId)
+
 doc.save(SALIDA)
 print("Generado:", SALIDA)

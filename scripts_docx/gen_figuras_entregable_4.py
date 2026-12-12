@@ -11,6 +11,12 @@ Salidas (en FIG_DIR):
   fig4_escenarios_antes_despues.png  - Subdivision / acumulacion / modificacion
   fig5_arbol_decision.png            - Arbol de decision ajustado
   fig6_lote_vs_predio.png            - El codigo va al lote, no al sublote
+  fig7_decision_adopcion.png         - Decision DPDFFS: adopta A, descarta B
+  fig8_inicio_recorrido.png         - Punto de inicio y recorrido perimetral
+
+fig7 y fig8 se definen en figuras_e4_extra.py.
+Solo fig1, fig4 y fig6 se usan en el informe; fig0, fig2, fig3 y fig5
+corresponden a la Propuesta B o al arbol de tres metodos, ya descartados.
 """
 import math
 import os
@@ -882,6 +888,11 @@ def fig0_procedimiento_unico():
 
 
 if __name__ == "__main__":
+    from figuras_e4_extra import _build as _build_extra
+
+    fig7_decision_adopcion, fig8_inicio_recorrido = _build_extra(globals())
+    fig7_decision_adopcion()
+    fig8_inicio_recorrido()
     fig0_procedimiento_unico()
     fig1_procedimiento_perimetral()
     fig2_procedimiento_bandas()
